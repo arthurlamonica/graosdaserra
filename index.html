@@ -80,7 +80,6 @@ html:not(.gs) .slide{transition:opacity .9s ease,visibility .9s}
 .glow{inset:auto;left:69.5%;top:-21%;width:20%;height:auto;aspect-ratio:1;background:radial-gradient(circle,rgba(255,176,90,.5),rgba(255,140,60,.12) 40%,transparent 64%);mix-blend-mode:screen;animation:flick 6s ease-in-out infinite}
 .glow.g2{left:-1%;top:-22%;animation-delay:-2.3s}
 @keyframes flick{0%,100%{opacity:.7}40%{opacity:.95}46%{opacity:.68}52%{opacity:.9}}
-.behind{inset:auto;width:auto;height:auto;left:33%;top:9.5%;font:italic 500 8.3cqw/1 var(--serif);letter-spacing:-.02em;white-space:nowrap;color:rgba(217,190,134,.07);-webkit-text-stroke:max(1px,.11cqw) rgba(217,190,134,.8);text-shadow:0 0 2cqw rgba(255,170,80,.2)}
 .bagcut{background:url(assets/cafe-especial.jpg) 0 0/100% 100% no-repeat;clip-path:polygon(49.17% 5.8%,66.39% 5.66%,66.85% 6.91%,67.13% 27.62%,67.22% 82.18%,66.3% 88.4%,65.38% 91.16%,48.8% 90.06%,48.07% 85.91%,48.11% 62.15%,48.25% 34.53%,48.66% 19.34%);overflow:hidden}
 .sheen{display:block;background:linear-gradient(100deg,transparent 42%,rgba(255,236,190,.16) 50%,transparent 58%) no-repeat;background-size:260% 100%;animation:sheen 7s ease-in-out infinite;mix-blend-mode:screen}
 @keyframes sheen{0%,30%{background-position:130% 0}70%,100%{background-position:-30% 0}}
@@ -327,7 +326,6 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 <div class="scene" id="scene">
 <img class="sc-img" src="assets/cafe-especial.jpg" alt="Pacote do Café Especial 84+ da Grãos da Serra ao lado de uma xícara de café no balcão de madeira">
 <div class="glow" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
-<div class="behind" aria-hidden="true">Especial</div>
 <div class="bagcut" aria-hidden="true"><i class="sheen"></i></div>
 <canvas id="steam" aria-hidden="true"></canvas>
 <div class="beans" id="beans" aria-hidden="true"></div>
@@ -609,8 +607,7 @@ let kb=null;
 function enter(n){if(!FX)return;const sl=slides[n],tl=G.timeline();kb&&kb.kill();
  tl.fromTo(sl.querySelectorAll(".in>*"),{y:46,opacity:0},{y:0,opacity:1,duration:1,ease:"power3.out",stagger:.08,clearProps:"transform,opacity"},.3);
  if(n==0){tl.fromTo(hv,{scale:1.18},{scale:1,duration:1.6,ease:"power3.out"},0);kb=G.to(hv,{scale:1.06,duration:DUR+3,ease:"none",delay:1.6})}
- else{tl.fromTo(scene,{scale:1.18,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:1.5,ease:"power3.out"},0)
-  .fromTo(".behind",{xPercent:30,opacity:0},{xPercent:0,opacity:1,duration:1.8,ease:"power3.out"},.2);
+ else{tl.fromTo(scene,{scale:1.18,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:1.5,ease:"power3.out"},0);
   $(".bn").forEach(b=>{const d=.45+Math.random()*.7;
    tl.fromTo(b.querySelector(".bf"),{yPercent:-(500+Math.random()*700),rotation:Math.random()*540-270,opacity:0,filter:"blur(3px)"},{yPercent:0,rotation:0,opacity:1,filter:"blur(0px)",duration:1.05,ease:"bounce.out"},d)
      .fromTo(b.querySelector(".bs"),{opacity:0,scale:.3},{opacity:1,scale:1,duration:.45,ease:"power2.out"},d+.5)});
@@ -637,8 +634,8 @@ new IntersectionObserver(es=>{inView=es[0].isIntersecting;steamCheck()},{thresho
 document.addEventListener("visibilitychange",steamCheck);
 setState(0);enter(0);
 /* paralaxe leve com o mouse na cena */
-if(FX&&matchMedia("(pointer:fine)").matches){const qx=G.quickTo("#beans","x",{duration:.8,ease:"power3.out"}),qy=G.quickTo("#beans","y",{duration:.8,ease:"power3.out"}),bx=G.quickTo(".behind","x",{duration:1,ease:"power3.out"});
- heroEl.addEventListener("mousemove",e=>{const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;qx(dx*-10);qy(dy*-6);bx(dx*24)})}
+if(FX&&matchMedia("(pointer:fine)").matches){const qx=G.quickTo("#beans","x",{duration:.8,ease:"power3.out"}),qy=G.quickTo("#beans","y",{duration:.8,ease:"power3.out"});
+ heroEl.addEventListener("mousemove",e=>{const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;qx(dx*-10);qy(dy*-6)})}
 
 if(!G||!ST||RM){ // sem GSAP: tudo visível, só o menu muda
  const onS=()=>nav.classList.toggle("solid",scrollY>innerHeight*.7);addEventListener("scroll",onS,{passive:true});onS();
