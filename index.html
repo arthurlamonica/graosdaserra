@@ -619,7 +619,7 @@ if(RM){(days[today]||days[1]).classList.add("on")}else{let iv;new IntersectionOb
 
 
 /* ===== LIVRO DO CARDÁPIO ===== */
-const LV=id("book"),PG=n=>`assets/cardapio/pagina-${n}.png`,GF="assets/cardapio/guarda-frente.png",GV="assets/cardapio/guarda-verso.png";
+const LV=id("book"),PG=n=>`assets/cardapio/pagina-${n}.webp`,GF="assets/cardapio/guarda-frente.webp",GV="assets/cardapio/guarda-verso.webp";
 const lv={mode:null,sheets:[],steps:0,t:0,cover:0,st:null};
 const lvEase=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
 function lvLabel(k){return lv.mode=="spread"?["Página 2 de 7","Páginas 3 e 4 de 7","Páginas 5 e 6 de 7","Página 7 de 7"][k]:`Página ${k+2} de 7`}
