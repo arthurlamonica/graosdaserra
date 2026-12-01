@@ -70,7 +70,7 @@ img{display:block;max-width:100%}a{color:inherit}p{margin:0}h1,h2,h3{margin:0;li
 .slide{position:absolute;inset:0;display:flex;align-items:flex-end;container-type:size;opacity:0;visibility:hidden;overflow:hidden}
 .slide.on{opacity:1;visibility:visible;z-index:1}
 html:not(.gs) .slide{transition:opacity .9s ease,visibility .9s}
-.slide>.wrap{position:relative;z-index:3;padding-bottom:clamp(120px,16vh,150px)}
+.slide>.wrap{position:relative;z-index:3;padding-bottom:clamp(64px,10vh,104px)}
 .s1 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .s1 .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,#000 0%,rgba(10,42,32,.92) 26%,rgba(15,59,44,.55) 60%,rgba(15,59,44,.25))}
 .hero .in{max-width:900px}
@@ -101,25 +101,18 @@ html:not(.gs) .slide{transition:opacity .9s ease,visibility .9s}
 .chips li{padding:7px 13px;border-radius:999px;border:1px solid rgba(217,190,134,.38);background:rgba(255,255,255,.05);backdrop-filter:blur(6px);font:500 .76rem var(--mono);color:rgba(255,255,255,.9);white-space:nowrap}
 /* controles */
 .arr{position:absolute;top:50%;z-index:6;width:54px;height:54px;margin-top:-27px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:scale .35s var(--ease),background .35s}
-.arr:hover{scale:1.08;background:rgba(255,255,255,.2)}.arr svg{width:22px;height:22px}.prev{left:max(12px,1.4vw)}.prev svg{rotate:180deg}.next{right:max(12px,1.4vw)}
-.ctl{position:absolute;z-index:6;left:0;right:0;bottom:clamp(30px,5vh,48px);pointer-events:none}
-.ctl .wrap{display:flex;align-items:stretch;gap:10px}
-.tb{pointer-events:auto;display:grid;gap:8px;min-width:clamp(150px,15vw,220px);padding:11px 15px 13px;border-radius:18px;border:1px solid rgba(255,255,255,.16);background:rgba(10,10,8,.3);backdrop-filter:blur(10px);color:rgba(255,255,255,.62);text-align:left;font:700 .88rem var(--sans);cursor:pointer;transition:color .3s,background .3s,border-color .3s}
-.tb:hover{color:#fff}.tb[aria-selected=true]{color:#fff;background:rgba(10,10,8,.5);border-color:rgba(217,190,134,.55)}
-.tb .mono{color:var(--gold2);font-size:.66rem}.tb i{display:block;height:2px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
-.tb b{display:block;height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
-.pp{pointer-events:auto;align-self:center;width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,10,8,.3);backdrop-filter:blur(10px);color:#fff;display:grid;place-items:center;cursor:pointer}.pp svg{width:16px;height:16px}
+.arr:hover{scale:1.08;background:rgba(255,255,255,.2)}.arr svg{width:22px;height:22px}.arr{top:auto;margin-top:0;bottom:clamp(64px,10vh,104px)}.prev{right:calc(max(20px,(100vw - 1240px)/2) + 64px)}.prev svg{rotate:180deg}.next{right:max(20px,calc((100vw - 1240px)/2))}
 .flyers{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
 .fly{position:absolute;left:0;top:0;width:clamp(56px,8vw,130px);aspect-ratio:3/4;opacity:0}.fly svg{width:100%;height:100%}
 @media (max-height:640px) and (orientation:landscape){.chips{display:none}}
-@media (max-width:760px){.arr{display:none}.ctl .wrap{gap:8px}.tb{min-width:0;flex:1;padding:9px 12px 11px;font-size:.8rem;white-space:nowrap}.tb .mono{font-size:.6rem}}
+@media (max-width:760px){.arr{display:none}}
 @media (max-width:1024px) and (orientation:portrait){
 .shade2{background:linear-gradient(to bottom,rgba(10,5,2,.55),transparent 12%,transparent calc(var(--fade,50%) - 150px),rgba(19,10,5,.93) var(--fade,50%),#130a05 calc(var(--fade,50%) + 70px))}
-.slide>.wrap{padding-bottom:112px}.s1 .h-b{font-size:clamp(3.4rem,15.5vw,5rem)}.s2 .in{max-width:none}.chips{display:none}
+.slide>.wrap{padding-bottom:56px}.s1 .h-b{font-size:clamp(3.4rem,15.5vw,5rem)}.s2 .in{max-width:none}.chips{display:none}
 .s2 .h-a{font-size:1.8rem}.s2 .h-b{font-size:4.2rem}.s2 .lead{font-size:.93rem;margin-top:12px}.s2 .cta{margin-top:16px}.s2 .cta .b-ghost{display:none}.s2 .cta .btn{flex:1}.s2 .pill{font-size:.66rem;padding:6px 12px}}
 .pill{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(199,167,106,.7);color:var(--gold2);padding:7px 16px;border-radius:999px}
 .h-a{display:block;font:800 clamp(2rem,5.4vw,4.4rem)/1 var(--sans);letter-spacing:-.035em;margin-top:22px}
-.h-b{display:block;font:italic 300 clamp(4.2rem,15vw,12rem)/.86 var(--serif);color:var(--gold2);letter-spacing:-.03em;margin-top:6px}
+.h-b{display:block;font:italic 300 clamp(4.2rem,min(15vw,19vh),12rem)/.86 var(--serif);color:var(--gold2);letter-spacing:-.03em;margin-top:6px}
 .lead{max-width:48ch;margin-top:22px;color:rgba(255,255,255,.86);font-size:1.1rem}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-size:.92rem;color:rgba(255,255,255,.82)}
@@ -351,11 +344,6 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 <div class="flyers" aria-hidden="true"><span class="fly"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span><span class="fly"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span><span class="fly"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span><span class="fly"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span><span class="fly"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span></div>
 <button class="arr prev" id="prev" aria-label="Slide anterior"><svg><use href="#arrow"/></svg></button>
 <button class="arr next" id="next" aria-label="Próximo slide"><svg><use href="#arrow"/></svg></button>
-<div class="ctl"><div class="wrap" role="tablist" aria-label="Escolher slide">
-<button class="tb" role="tab" aria-selected="true" data-go="0"><span class="mono">01</span>Cafeteria<i><b></b></i></button>
-<button class="tb" role="tab" aria-selected="false" data-go="1"><span class="mono">02</span>Café especial 84+<i><b></b></i></button>
-<button class="pp" id="pp" aria-label="Pausar troca automática"><svg><use href="#pause"/></svg></button>
-</div></div>
 </section>
 
 <div class="ticker" aria-hidden="true"><div class="track" id="tkt"><span><svg><use href="#cup"/></svg>Café coado na hora</span><span><svg><use href="#glass"/></svg>Cappuccino com chantilly</span><span><svg><use href="#cake"/></svg>Bolos caseiros</span><span><svg><use href="#cake"/></svg>Tortas da casa</span><span><svg><use href="#bread"/></svg>Pão de queijo quentinho</span><span><svg><use href="#glass"/></svg>Latte artesanal</span><span><svg><use href="#bread"/></svg>Croissant na chapa</span><span><svg><use href="#cup"/></svg>Café coado na hora</span><span><svg><use href="#glass"/></svg>Cappuccino com chantilly</span><span><svg><use href="#cake"/></svg>Bolos caseiros</span><span><svg><use href="#cake"/></svg>Tortas da casa</span><span><svg><use href="#bread"/></svg>Pão de queijo quentinho</span><span><svg><use href="#glass"/></svg>Latte artesanal</span><span><svg><use href="#bread"/></svg>Croissant na chapa</span></div></div>
@@ -572,10 +560,10 @@ const nav=id("nav");
 
 /* ===== HERO: 2 abas automáticas ===== */
 const FX=!!(G&&ST&&!RM);if(FX)document.documentElement.classList.add("gs");
-const heroEl=id("inicio"),slides=[...$(".slide")],tabsH=[...$(".tb")],bars=tabsH.map(t=>t.querySelector("b")),hv=id("hv"),DUR=7;
+const heroEl=id("inicio"),slides=[...$(".slide")],hv=id("hv"),DUR=7;
 let cur=0,paused=false,inView=true,el=0,lt=performance.now();
-function setState(n){slides.forEach((sl,i)=>{sl.classList.toggle("on",i==n);sl.setAttribute("aria-hidden",i!=n);sl.inert=i!=n});tabsH.forEach((t,i)=>t.setAttribute("aria-selected",i==n));
- bars.forEach((b,i)=>b.style.transform=`scaleX(${i<n?1:0})`);if(n==0){try{hv.play()}catch(e){}}}
+function setState(n){slides.forEach((sl,i)=>{sl.classList.toggle("on",i==n);sl.setAttribute("aria-hidden",i!=n);sl.inert=i!=n});
+if(n==0){try{hv.play()}catch(e){}}}
 /* grãos no balcão (coordenadas da foto 1672×941: x, base y, tamanho, giro) */
 const BEANS=[[330,850,54,75],[420,860,58,20],[370,895,62,-40],[455,915,60,130],[440,800,50,45],[725,870,56,-15],[690,908,60,50],[820,902,62,160],[905,928,66,-60],[1010,897,58,35],[1120,918,64,-100],[1205,893,56,75],[1290,790,56,-30],[1336,822,62,100],[1298,852,60,30],[1384,806,54,10],[1424,842,62,-120],[1266,868,54,60],[1480,812,52,140],[1530,858,58,-70]];
 id("beans").innerHTML=BEANS.map(b=>`<i class="bn" style="left:${(b[0]/16.72).toFixed(2)}%;top:${((b[1]-b[2])/9.41).toFixed(2)}%;width:${(b[2]*.75/16.72).toFixed(2)}%;--r:${b[3]}deg"><span class="bs"></span><span class="bf"><span><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span></span></i>`).join("");
@@ -638,11 +626,9 @@ function go(n,dir){n=(n+slides.length)%slides.length;el=0;if(n==cur)return;dir=d
 /* relógio da troca automática */
 function tick(now){const dt=Math.min(.1,(now-lt)/1000);lt=now;
  if(!paused&&inView&&!document.hidden){el+=dt;if(el>=DUR)go(cur+1,1)}
- bars[cur].style.transform=`scaleX(${Math.min(1,el/DUR)})`;requestAnimationFrame(tick)}
+ requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
 id("next").addEventListener("click",()=>go(cur+1,1));id("prev").addEventListener("click",()=>go(cur-1,-1));
-tabsH.forEach(t=>t.addEventListener("click",()=>go(+t.dataset.go)));
-id("pp").addEventListener("click",()=>{paused=!paused;id("pp").setAttribute("aria-label",paused?"Retomar troca automática":"Pausar troca automática");id("pp").innerHTML=`<svg><use href="#${paused?"play":"pause"}"/></svg>`});
 heroEl.addEventListener("keydown",e=>{if(e.key=="ArrowRight")go(cur+1,1);if(e.key=="ArrowLeft")go(cur-1,-1)});
 let x0=null;heroEl.addEventListener("pointerdown",e=>{if(e.pointerType!="mouse")x0=e.clientX});
 heroEl.addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1),dx<0?1:-1)});
@@ -665,7 +651,7 @@ G.context(()=>{
  G.utils.toArray(".rv-up").forEach(el=>G.from(el,{y:40,opacity:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}}));
  /* hero */
  G.to("#slides",{yPercent:14,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
- G.to([".ctl",".arr"],{opacity:0,ease:"none",scrollTrigger:{trigger:".hero",start:"60% 50%",end:"bottom 40%",scrub:true}});
+ G.to(".arr",{opacity:0,ease:"none",scrollTrigger:{trigger:".hero",start:"60% 50%",end:"bottom 40%",scrub:true}});
 G.to(".hero .slide>.wrap",{y:-80,opacity:.15,ease:"none",scrollTrigger:{trigger:".hero",start:"center center",end:"bottom top",scrub:true}});
  ST.create({trigger:".hero",start:"bottom 90px",onEnter:()=>nav.classList.add("solid"),onLeaveBack:()=>nav.classList.remove("solid")});
  G.to("#prog",{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.3}});
