@@ -75,12 +75,13 @@ html:not(.gs) .slide{transition:opacity .9s ease,visibility .9s}
 .s1 .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,#000 0%,rgba(10,42,32,.92) 26%,rgba(15,59,44,.55) 60%,rgba(15,59,44,.25))}
 .hero .in{max-width:900px}
 /* cena do café especial */
-.scene{position:absolute;z-index:0;aspect-ratio:1672/941;height:max(100cqh,56.28cqw);top:50%;margin-top:calc(max(100cqh,56.28cqw)/-2);left:max(0px,calc(50cqw - .40*max(177.68cqh,100cqw)));container-type:inline-size;transform-origin:46% 62%;-webkit-mask-image:linear-gradient(to right,transparent,#000 9%),linear-gradient(to bottom,transparent,#000 13%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%),linear-gradient(to bottom,transparent,#000 13%);mask-composite:intersect}
+.scene{position:absolute;z-index:0;aspect-ratio:2172/724;height:max(100cqh,33.33cqw);top:50%;margin-top:calc(max(100cqh,33.33cqw)/-2);left:max(0px,calc(50cqw - .45*max(300cqh,100cqw)));container-type:inline-size;transform-origin:50% 62%;-webkit-mask-image:linear-gradient(to right,transparent,#000 9%),linear-gradient(to bottom,transparent,#000 13%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%),linear-gradient(to bottom,transparent,#000 13%);mask-composite:intersect}
 .scene>*{position:absolute;inset:0;width:100%;height:100%}
-.glow{inset:auto;left:70%;top:-20%;width:34%;height:auto;aspect-ratio:1;background:radial-gradient(circle,rgba(255,176,90,.5),rgba(255,140,60,.12) 40%,transparent 64%);mix-blend-mode:screen;animation:flick 6s ease-in-out infinite}
+.glow{inset:auto;left:69.5%;top:-21%;width:20%;height:auto;aspect-ratio:1;background:radial-gradient(circle,rgba(255,176,90,.5),rgba(255,140,60,.12) 40%,transparent 64%);mix-blend-mode:screen;animation:flick 6s ease-in-out infinite}
+.glow.g2{left:-1%;top:-22%;animation-delay:-2.3s}
 @keyframes flick{0%,100%{opacity:.7}40%{opacity:.95}46%{opacity:.68}52%{opacity:.9}}
-.behind{inset:auto;width:auto;height:auto;left:30.5%;top:8%;font:italic 500 10.6cqw/1 var(--serif);letter-spacing:-.02em;white-space:nowrap;color:rgba(217,190,134,.07);-webkit-text-stroke:max(1px,.11cqw) rgba(217,190,134,.8);text-shadow:0 0 2cqw rgba(255,170,80,.2)}
-.bagcut{background:url(assets/cafe-especial.jpg) 0 0/100% 100% no-repeat;clip-path:polygon(45.57% 5.95%,74.34% 5.53%,74.88% 6.59%,75.36% 31.88%,75.48% 86.61%,74.88% 89.8%,72.55% 90.54%,45.45% 89.48%,43.72% 86.29%,44.2% 63.76%,44.56% 31.88%,45.1% 19.13%);overflow:hidden}
+.behind{inset:auto;width:auto;height:auto;left:33%;top:9.5%;font:italic 500 8.3cqw/1 var(--serif);letter-spacing:-.02em;white-space:nowrap;color:rgba(217,190,134,.07);-webkit-text-stroke:max(1px,.11cqw) rgba(217,190,134,.8);text-shadow:0 0 2cqw rgba(255,170,80,.2)}
+.bagcut{background:url(assets/cafe-especial.jpg) 0 0/100% 100% no-repeat;clip-path:polygon(49.17% 5.8%,66.39% 5.66%,66.85% 6.91%,67.13% 27.62%,67.22% 82.18%,66.3% 88.4%,65.38% 91.16%,48.8% 90.06%,48.07% 85.91%,48.11% 62.15%,48.25% 34.53%,48.66% 19.34%);overflow:hidden}
 .sheen{display:block;background:linear-gradient(100deg,transparent 42%,rgba(255,236,190,.16) 50%,transparent 58%) no-repeat;background-size:260% 100%;animation:sheen 7s ease-in-out infinite;mix-blend-mode:screen}
 @keyframes sheen{0%,30%{background-position:130% 0}70%,100%{background-position:-30% 0}}
 #steam{pointer-events:none;mix-blend-mode:screen}
@@ -325,7 +326,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 <div class="slide s2" role="group" aria-roledescription="slide" aria-label="2 de 2: Café especial 84+" aria-hidden="true" inert>
 <div class="scene" id="scene">
 <img class="sc-img" src="assets/cafe-especial.jpg" alt="Pacote do Café Especial 84+ da Grãos da Serra ao lado de uma xícara de café no balcão de madeira">
-<div class="glow" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
 <div class="behind" aria-hidden="true">Especial</div>
 <div class="bagcut" aria-hidden="true"><i class="sheen"></i></div>
 <canvas id="steam" aria-hidden="true"></canvas>
@@ -565,37 +566,37 @@ let cur=0,paused=false,inView=true,el=0,lt=performance.now();
 function setState(n){slides.forEach((sl,i)=>{sl.classList.toggle("on",i==n);sl.setAttribute("aria-hidden",i!=n);sl.inert=i!=n});
 if(n==0){try{hv.play()}catch(e){}}}
 /* grãos no balcão (coordenadas da foto 1672×941: x, base y, tamanho, giro) */
-const BEANS=[[330,850,54,75],[420,860,58,20],[370,895,62,-40],[455,915,60,130],[440,800,50,45],[725,870,56,-15],[690,908,60,50],[820,902,62,160],[905,928,66,-60],[1010,897,58,35],[1120,918,64,-100],[1205,893,56,75],[1290,790,56,-30],[1336,822,62,100],[1298,852,60,30],[1384,806,54,10],[1424,842,62,-120],[1266,868,54,60],[1480,812,52,140],[1530,858,58,-70]];
-id("beans").innerHTML=BEANS.map(b=>`<i class="bn" style="left:${(b[0]/16.72).toFixed(2)}%;top:${((b[1]-b[2])/9.41).toFixed(2)}%;width:${(b[2]*.75/16.72).toFixed(2)}%;--r:${b[3]}deg"><span class="bs"></span><span class="bf"><span><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span></span></i>`).join("");
+const BEANS=[[560,700,50,-40],[600,652,42,75],[642,690,48,20],[700,678,44,20],[762,700,48,100],[880,712,52,-50],[1000,708,50,40],[1052,688,46,-15],[1150,700,50,160],[1252,712,54,-60],[1352,696,48,35],[1482,640,44,-30],[1522,666,48,100],[1492,692,50,30],[1562,650,44,10],[1602,690,50,-120],[1642,660,42,140],[1702,700,50,-70],[1760,672,46,55]];
+id("beans").innerHTML=BEANS.map(b=>`<i class="bn" style="left:${(b[0]/21.72).toFixed(2)}%;top:${((b[1]-b[2])/7.24).toFixed(2)}%;width:${(b[2]*.75/21.72).toFixed(2)}%;--r:${b[3]}deg"><span class="bs"></span><span class="bf"><span><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span></span></i>`).join("");
 /* vapor e poeira de luz (canvas) */
 const scene=id("scene"),cv=id("steam"),cx=cv.getContext("2d");
 const sp=document.createElement("canvas");sp.width=sp.height=64;{const g=sp.getContext("2d"),rg=g.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,"rgba(255,255,255,1)");rg.addColorStop(.38,"rgba(255,255,255,.42)");rg.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=rg;g.fillRect(0,0,64,64)}
 let parts=[],K=1,steamOn=false,st=0,acc=0;
-const motes=Array.from({length:36},()=>({x:1060+Math.random()*600,y:20+Math.random()*500,r:1.4+Math.random()*2.6,ph:Math.random()*6.3,v:3+Math.random()*7}));
+const motes=Array.from({length:40},()=>({x:1480+Math.random()*560,y:20+Math.random()*380,r:1.4+Math.random()*2.6,ph:Math.random()*6.3,v:3+Math.random()*7}));
 function layoutScene(){const vw=heroEl.clientWidth,vh=heroEl.clientHeight,st=scene.style,inn=slides[1].querySelector(".in");
- if(vh>vw&&vw<=1024){const s=Math.min(vw*.94/902,vh*(vh<780?.45:.5)/941),H=941*s,top=58;
-  st.cssText=`height:${H}px;width:${1672*s}px;left:${vw*.03-360*s}px;top:${top}px;margin-top:0`;heroEl.style.setProperty("--fade",(top+H*.9)+"px");inn.style.maxWidth="";return}
+ if(vh>vw&&vw<=1024){inn.style.maxWidth="";const s=Math.min(vw*1.02/724,vh*(vh<780?.45:.5)/724),H=724*s,textTop=vh-56-inn.offsetHeight,top=Math.max(58,textTop-H*.9);
+  st.cssText=`height:${H}px;width:${2172*s}px;left:${-.01*vw-736*s}px;top:${top}px;margin-top:0`;heroEl.style.setProperty("--fade",(top+H*.93)+"px");return}
  const wl=Math.max(20,(vw-1240)/2),rm=Math.max(100,vw*.085),tmin=Math.min(460,Math.max(360,vw*.3));
- let s=Math.min(Math.max(vh/941,vw/1672),Math.max((vw-rm-(wl+tmin+24))/902,vh/941*.84));
- const H=941*s,W=1672*s;let left=vw-rm-1262*s;if(left+W<vw)left=vw-W;
+ let s=Math.min(Math.max(vh/724,vw/2172),Math.max((vw-rm-(wl+tmin+24))/724,vh/724*.84));
+ const H=724*s,W=2172*s;let left=vw-rm-1460*s;if(left+W<vw)left=vw-W;
  st.cssText=`height:${H}px;width:${W}px;left:${left}px;top:${H>=vh?(vh-H)/2:vh-H}px;margin-top:0`;
- inn.style.maxWidth=Math.max(330,Math.min(520,left+360*s-wl-28))+"px"}
-function sizeCv(){const d=Math.min(devicePixelRatio||1,1.5);cv.width=Math.max(1,Math.round(scene.offsetWidth*d));cv.height=Math.max(1,Math.round(scene.offsetHeight*d));K=cv.width/1672}
-const spawn=()=>parts.push({x:605+(Math.random()-.5)*104,y:574+Math.random()*10,a:0,l:3.8+Math.random()*2.6,s:16+Math.random()*16,sd:Math.random()*6.3,vx:(Math.random()-.5)*10,vy:-(50+Math.random()*28)});
+ inn.style.maxWidth=Math.max(330,Math.min(520,left+736*s-wl-28))+"px"}
+function sizeCv(){const d=Math.min(devicePixelRatio||1,1.5);cv.width=Math.max(1,Math.round(scene.offsetWidth*d));cv.height=Math.max(1,Math.round(scene.offsetHeight*d));K=cv.width/2172}
+const spawn=()=>parts.push({x:936+(Math.random()-.5)*96,y:446+Math.random()*8,a:0,l:3.6+Math.random()*2.4,s:14+Math.random()*14,sd:Math.random()*6.3,vx:(Math.random()-.5)*10,vy:-(46+Math.random()*26)});
 function stepSteam(dt,t){acc+=dt*26;while(acc>1){spawn();acc--}
  const wind=Math.sin(t/2600)*6;
  parts=parts.filter(p=>{p.a+=dt;if(p.a>p.l)return false;p.y+=p.vy*dt;p.x+=(Math.sin(p.a*1.5+p.sd)*16+p.vx+wind*(p.a/p.l))*dt;return true})}
 function drawSteam(t){cx.clearRect(0,0,cv.width,cv.height);
  /* fios de vapor */
  cx.save();cx.filter=`blur(${Math.max(2,7*K)}px)`;cx.lineCap="round";
- for(let r=0;r<3;r++){const gr=cx.createLinearGradient(0,575*K,0,250*K);gr.addColorStop(0,"rgba(255,255,255,0)");gr.addColorStop(.12,`rgba(255,255,255,${.2-r*.04})`);gr.addColorStop(1,"rgba(255,255,255,0)");
+ for(let r=0;r<3;r++){const gr=cx.createLinearGradient(0,447*K,0,150*K);gr.addColorStop(0,"rgba(255,255,255,0)");gr.addColorStop(.12,`rgba(255,255,255,${.2-r*.04})`);gr.addColorStop(1,"rgba(255,255,255,0)");
   cx.strokeStyle=gr;cx.lineWidth=(14-r*3)*K;cx.beginPath();
-  for(let yy=0;yy<=320;yy+=8){const x=605+(r-1)*30+Math.sin(yy/52+t/760+r*2.1)*(6+yy*.11)+Math.sin(yy/23+t/430+r)*yy*.025,y=572-yy;yy?cx.lineTo(x*K,y*K):cx.moveTo(x*K,y*K)}
+  for(let yy=0;yy<=290;yy+=8){const x=936+(r-1)*26+Math.sin(yy/52+t/760+r*2.1)*(6+yy*.11)+Math.sin(yy/23+t/430+r)*yy*.025,y=444-yy;yy?cx.lineTo(x*K,y*K):cx.moveTo(x*K,y*K)}
   cx.stroke()}
  cx.restore();
  for(const p of parts){const k=p.a/p.l,sz=p.s+p.a*36,al=.16*Math.sin(Math.PI*Math.min(1,k*1.15))*(1-k*.3),w=sz*(.55+k*.75);
   cx.globalAlpha=Math.max(0,al);cx.drawImage(sp,(p.x-w/2)*K,(p.y-sz/2)*K,w*K,sz*K)}
- for(const m of motes){m.y-=m.v*.016;m.x+=Math.sin(t/1700+m.ph)*.12;if(m.y<0){m.y=520;m.x=1060+Math.random()*600}
+ for(const m of motes){m.y-=m.v*.016;m.x+=Math.sin(t/1700+m.ph)*.12;if(m.y<0){m.y=400;m.x=1480+Math.random()*560}
   cx.globalAlpha=.22+.22*Math.sin(t/650+m.ph);const z=m.r*3;cx.drawImage(sp,(m.x-z/2)*K,(m.y-z/2)*K,z*K,z*K)}
  cx.globalAlpha=1}
 function steamLoop(t){if(!steamOn)return;const dt=Math.min(.05,(t-st)/1000);st=t;stepSteam(dt,t);drawSteam(t);requestAnimationFrame(steamLoop)}
