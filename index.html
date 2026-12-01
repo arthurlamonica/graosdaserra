@@ -9,6 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Grãos da Serra","description":"Cafeteria artesanal com café coado, bolos caseiros e ambiente acolhedor.","telephone":"+55 11 91347-6791","address":{"@type":"PostalAddress","streetAddress":"R. Serra de São Domingos, 1007","addressLocality":"São Paulo","addressRegion":"SP","postalCode":"08290-370","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"20:00"}],"sameAs":["https://www.instagram.com/graosdaserra.cafe"]}
+</script>
 <style>
 /* VOICE: acolhedora, artesanal, de bairro — calma e calorosa
    IDEA: um balcão de cafeteria — vitrine, cardápio de giz, sacola de pedido
@@ -85,9 +88,13 @@ section{padding:90px 0}
 .buy .btn{min-height:44px;padding:10px 20px;font-size:.88rem}.buy.c{justify-content:center}
 @media (max-width:1000px){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:6px 20px 24px;scrollbar-width:none}.card{flex:0 0 min(78%,320px);scroll-snap-align:center}}
 /* ambiente / destaque */
-.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px;position:relative}
-.feat figure{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 18px 40px rgba(15,59,44,.18)}
-.feat img{width:100%;height:100%;object-fit:cover}
+.feat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:26px;position:relative}
+.feat figure{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/3.4;box-shadow:0 18px 40px rgba(15,59,44,.18);grid-column:span 2}
+.feat .f1,.feat .f2{grid-column:span 3;aspect-ratio:4/3}
+.feat img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.feat figure:hover img{transform:scale(1.05)}
+.cat .ct{display:none;align-items:center;gap:10px;font-size:1.2rem;color:var(--green);margin:22px 0 2px;padding-bottom:8px;border-bottom:1px solid var(--line)}.cat .ct svg{width:22px;height:22px}
+#items.all .ct{display:flex}#items.all .cat:first-child .ct{margin-top:8px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:10px 14px;z-index:99}.skip:focus{left:8px}
 .fhead{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end;margin-top:70px}
 .fhead .tag{margin:0 0 6px}.fhead h2{text-align:left}
 .badge{width:150px;height:150px;display:grid;place-items:center;text-align:center;background:var(--green);color:#F6F0E6;clip-path:polygon(50% 0,61% 11%,76% 6%,80% 21%,95% 24%,90% 39%,100% 50%,90% 61%,95% 76%,80% 79%,76% 94%,61% 89%,50% 100%,39% 89%,24% 94%,20% 79%,5% 76%,10% 61%,0 50%,10% 39%,5% 24%,20% 21%,24% 6%,39% 11%);margin-bottom:-60px;z-index:2;position:relative;animation:spin 30s linear infinite}
@@ -98,7 +105,7 @@ section{padding:90px 0}
 .bx{background:var(--paper);border-radius:20px;padding:24px 22px}
 .bx svg{width:32px;height:32px;color:var(--green);margin-bottom:12px}.bx h3{font-size:1.15rem;font-weight:600}.bx p{color:var(--soft);font-size:.94rem;margin-top:6px}
 @media (max-width:900px){.ben{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.feat,.ben{grid-template-columns:1fr}.fhead{grid-template-columns:1fr;justify-items:center;text-align:center}.fhead h2{text-align:center}.badge{width:120px;height:120px;margin:0 0 -10px}}
+@media (max-width:640px){.ben{grid-template-columns:1fr}.feat{grid-template-columns:1fr 1fr;gap:12px}.feat figure{grid-column:span 1}.feat .f1{grid-column:1/-1}.feat .f2{grid-column:span 1;aspect-ratio:4/3.4}.fhead{grid-template-columns:1fr;justify-items:center;text-align:center}.fhead h2{text-align:center}.badge{width:120px;height:120px;margin:0 0 -10px}}
 /* ticker */
 .ticker{background:var(--gold);color:#1B2A20;overflow:hidden;position:relative;z-index:2}
 .track{display:flex;width:max-content;animation:tick 32s linear infinite;padding:14px 0}
@@ -122,6 +129,7 @@ section{padding:90px 0}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
 .side{background:var(--cream);color:var(--ink);border-radius:24px;padding:30px 24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px}
 .side .btn{width:100%;white-space:normal;text-align:center}.side h3{font-size:1.7rem;font-weight:600;text-transform:uppercase}.side p{color:var(--soft);font-size:.95rem}
+@media (min-width:981px){.trio:has(#items.all) :is(.pic,.side){position:sticky;top:92px;align-self:start}.trio:has(#items.all) .pic{height:560px}.trio:has(#items.all) .side{min-height:420px}}
 @media (max-width:980px){.trio{grid-template-columns:1fr 1fr}.pan{grid-column:1/-1}}
 @media (max-width:600px){.trio{grid-template-columns:1fr}.pic{min-height:240px}}
 /* avaliações */
@@ -192,6 +200,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a{text-
 <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
+<a class="skip" href="#inicio">Pular para o conteúdo</a>
 <header id="hd">
 <div class="nav">
 <ul><li><a href="#inicio">Início</a></li><li><a href="#destaques">Destaques</a></li><li><a href="#cardapio">Cardápio</a></li></ul>
@@ -199,10 +208,10 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a{text-
 <div class="right">
 <ul><li><a href="#ambiente">Ambiente</a></li><li><a href="#visite">Visite-nos</a></li></ul>
 <button class="icon" id="bagBtn" aria-label="Abrir meu pedido"><svg><use href="#bag"/></svg><span class="count" id="cnt"></span></button>
-<a class="btn b-gold" data-wa href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir pelo WhatsApp</a>
+<a class="btn b-gold" data-wa href="https://wa.me/5511913476791?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Gr%C3%A3os%20da%20Serra%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir pelo WhatsApp</a>
 <button class="icon burger" id="bg" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></div>
-<nav id="mnav" aria-label="Principal"><a href="#inicio">Início</a><a href="#destaques">Destaques</a><a href="#cardapio">Cardápio</a><a href="#ambiente">Ambiente</a><a href="#visite">Visite-nos</a><a class="btn b-gold" data-wa href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir pelo WhatsApp</a></nav>
+<nav id="mnav" aria-label="Principal"><a href="#inicio">Início</a><a href="#destaques">Destaques</a><a href="#cardapio">Cardápio</a><a href="#ambiente">Ambiente</a><a href="#visite">Visite-nos</a><a class="btn b-gold" data-wa href="https://wa.me/5511913476791?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Gr%C3%A3os%20da%20Serra%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir pelo WhatsApp</a></nav>
 </header>
 
 <main>
@@ -212,23 +221,31 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a{text-
 <span class="pill">CAFETERIA ARTESANAL</span>
 <h1>O café que abraça<em>você de volta</em></h1>
 <p class="lead">Cafés selecionados, bolos caseiros e um cantinho especial para desacelerar, conversar e aproveitar o momento.</p>
-<div class="cta"><a class="btn b-gold" data-wa href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir pelo WhatsApp</a><a class="btn b-ghost" href="#cardapio">Ver cardápio</a></div>
-<div class="facts"><span><i class="dot" id="dot"></i><b id="open">Hoje aberto até 20h</b></span><span><svg><use href="#pin"/></svg><span data-addr></span></span></div>
+<div class="cta"><a class="btn b-gold" data-wa href="https://wa.me/5511913476791?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Gr%C3%A3os%20da%20Serra%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir pelo WhatsApp</a><a class="btn b-ghost" href="#cardapio">Ver cardápio</a></div>
+<div class="facts"><span><i class="dot" id="dot"></i><b id="open">Hoje aberto até 20h</b></span><span><svg><use href="#pin"/></svg><span data-addr>R. Serra de São Domingos, 1007 - Vila Carmosina, São Paulo - SP, 08290-370</span></span></div>
 </div>
 </section>
 
 <section class="curve" id="destaques"><div class="wrap">
 <div class="head"><span class="tag">Da nossa vitrine</span><h2 class="rvl">Feitos à mão, servidos com carinho</h2>
 <p class="sub rvl">Cada xícara e cada fatia saem do balcão com o mesmo cuidado de uma cozinha de família.</p></div>
-<div class="cards" id="cards"></div>
+<div class="cards" id="cards" tabindex="0" aria-label="Destaques da casa">
+<article class="card rvl"><div class="ph"><img src="assets/cha.jpg" alt="Cappuccino com chantilly e cacau servido em taça de vidro" loading="lazy"></div><div class="bd"><h3>Cappuccino com chantilly</h3><p>Cremoso, delicado e finalizado com carinho.</p><div class="buy"><span class="price">R$ 14</span><button class="btn b-dark" data-add="Cappuccino com chantilly">Adicionar</button></div></div></article>
+<article class="card rvl"><div class="ph"><img src="assets/lat.jpg" alt="Latte artesanal com arte na espuma em xícara verde" loading="lazy"></div><div class="bd"><h3>Latte artesanal</h3><p>Café, leite e arte na xícara.</p><div class="buy"><span class="price">R$ 13</span><button class="btn b-dark" data-add="Latte artesanal">Adicionar</button></div></div></article>
+<article class="card rvl"><div class="ph"><img src="assets/cak.jpg" alt="Bolos com cobertura de chantilly em suportes de vidro" loading="lazy"></div><div class="bd"><h3>Bolos da vitrine</h3><p>Receitas caseiras, feitas para acompanhar o café.</p><div class="buy c"><button class="btn b-dark" data-tab="2">Ver opções</button></div></div></article>
+<article class="card rvl"><div class="ph"><img src="assets/sal.jpg" alt="Salgado assado recheado, cortado ao meio, servido em prato verde" loading="lazy"></div><div class="bd"><h3>Salgados da casa</h3><p>Massa dourada e recheio generoso, assados fresquinhos no dia.</p><div class="buy c"><button class="btn b-dark" data-tab="3">Ver opções</button></div></div></article>
+</div>
 
 <div class="fhead" id="ambiente">
 <div class="badge" aria-label="Nota 5,0 com 314 avaliações no Google"><div><b>5,0</b><small>★★★★★<br>314 avaliações<br>no Google</small></div></div>
 <div><span class="tag">O ambiente</span><h2 class="rvl">Um cantinho para desacelerar</h2></div>
 </div>
 <div class="feat">
-<figure class="rvl"><img src="assets/int.jpg" alt="Mesas de madeira com parede de tijolinho e mural de rua europeia" loading="lazy"></figure>
+<figure class="rvl f1"><img src="assets/int.jpg" alt="Mesas de madeira com parede de tijolinho e mural de rua europeia" loading="lazy"></figure>
+<figure class="rvl f2"><img src="assets/sto.jpg" alt="Fachada da cafeteria com selo verde da Grãos da Serra" loading="lazy"></figure>
 <figure class="rvl"><img src="assets/lat.jpg" alt="Latte artesanal ao lado de plantas na mesa" loading="lazy"></figure>
+<figure class="rvl"><img src="assets/cak.jpg" alt="Bolos na mesa do salão" loading="lazy"></figure>
+<figure class="rvl"><img src="assets/sal.jpg" alt="Salgado recheado servido em prato na mesa da cafeteria" loading="lazy"></figure>
 </div>
 <div class="fcap rvl"><p>Tijolos aparentes, madeira, plantas e aquele cheiro de café passado que toma conta do salão. Um espaço para uma pausa no dia, uma conversa tranquila ou simplesmente um bom café.</p></div>
 
@@ -241,17 +258,22 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a{text-
 </div>
 </div></section>
 
-<div class="ticker" aria-hidden="true"><div class="track" id="tkt"></div></div>
+<div class="ticker" aria-hidden="true"><div class="track" id="tkt"><span><svg><use href="#cup"/></svg>Café coado na hora</span><span><svg><use href="#glass"/></svg>Cappuccino com chantilly</span><span><svg><use href="#cake"/></svg>Bolos caseiros</span><span><svg><use href="#cake"/></svg>Tortas da casa</span><span><svg><use href="#bread"/></svg>Pão de queijo quentinho</span><span><svg><use href="#glass"/></svg>Latte artesanal</span><span><svg><use href="#bread"/></svg>Croissant na chapa</span><span><svg><use href="#cup"/></svg>Café coado na hora</span><span><svg><use href="#glass"/></svg>Cappuccino com chantilly</span><span><svg><use href="#cake"/></svg>Bolos caseiros</span><span><svg><use href="#cake"/></svg>Tortas da casa</span><span><svg><use href="#bread"/></svg>Pão de queijo quentinho</span><span><svg><use href="#glass"/></svg>Latte artesanal</span><span><svg><use href="#bread"/></svg>Croissant na chapa</span></div></div>
 
 <section class="menu" id="cardapio"><div class="wrap">
 <div class="head"><span class="tag">Cardápio</span><h2 class="rvl">O que sai do nosso balcão</h2>
 <p class="sub rvl">Café fresquinho, receitas caseiras e aquele sabor que combina com qualquer momento.</p></div>
 <div class="trio">
-<div class="pan rvl"><div class="tabs" role="tablist" id="tabs"></div><div id="items" role="tabpanel"></div></div>
+<div class="pan rvl"><div class="tabs" role="tablist" id="tabs"><button role="tab" id="tab0" aria-controls="cat0" aria-selected="true" data-i="0"><svg><use href="#cup"/></svg>Cafés clássicos</button><button role="tab" id="tab1" aria-controls="cat1" aria-selected="false" data-i="1"><svg><use href="#glass"/></svg>Bebidas especiais</button><button role="tab" id="tab2" aria-controls="cat2" aria-selected="false" data-i="2"><svg><use href="#cake"/></svg>Bolos e doces</button><button role="tab" id="tab3" aria-controls="cat3" aria-selected="false" data-i="3"><svg><use href="#bread"/></svg>Salgados e lanches</button><button role="tab" id="tab4" aria-selected="false" data-i="4">Ver tudo</button></div><div id="items">
+<div class="cat" id="cat0" role="tabpanel" aria-labelledby="tab0" data-img="hero-poster.jpg"><h3 class="ct"><svg><use href="#cup"/></svg>Cafés clássicos</h3><div class="mi"><div><b>Espresso</b><small>Extração na hora, crema dourada</small></div><span class="price">R$ 6</span><button class="add" data-add="Espresso" aria-label="Adicionar Espresso ao pedido">+</button></div><div class="mi"><div><b>Espresso duplo</b></div><span class="price">R$ 8</span><button class="add" data-add="Espresso duplo" aria-label="Adicionar Espresso duplo ao pedido">+</button></div><div class="mi"><div><b>Coado da casa</b><small>Passado na hora</small></div><span class="price">R$ 7</span><button class="add" data-add="Coado da casa" aria-label="Adicionar Coado da casa ao pedido">+</button></div><div class="mi"><div><b>Pingado</b></div><span class="price">R$ 6</span><button class="add" data-add="Pingado" aria-label="Adicionar Pingado ao pedido">+</button></div><div class="mi"><div><b>Café com leite</b></div><span class="price">R$ 8</span><button class="add" data-add="Café com leite" aria-label="Adicionar Café com leite ao pedido">+</button></div></div>
+<div class="cat" id="cat1" role="tabpanel" aria-labelledby="tab1" data-img="cha.jpg" hidden><h3 class="ct"><svg><use href="#glass"/></svg>Bebidas especiais</h3><div class="mi"><div><b>Cappuccino clássico</b><small>Espuma cremosa e canela</small></div><span class="price">R$ 12</span><button class="add" data-add="Cappuccino clássico" aria-label="Adicionar Cappuccino clássico ao pedido">+</button></div><div class="mi"><div><b>Cappuccino com chantilly</b><small>Coroado com cacau em pó</small></div><span class="price">R$ 14</span><button class="add" data-add="Cappuccino com chantilly" aria-label="Adicionar Cappuccino com chantilly ao pedido">+</button></div><div class="mi"><div><b>Latte artesanal</b><small>Leite vaporizado e arte na xícara</small></div><span class="price">R$ 13</span><button class="add" data-add="Latte artesanal" aria-label="Adicionar Latte artesanal ao pedido">+</button></div><div class="mi"><div><b>Mocha</b><small>Café, chocolate e creme</small></div><span class="price">R$ 14</span><button class="add" data-add="Mocha" aria-label="Adicionar Mocha ao pedido">+</button></div><div class="mi"><div><b>Café da Serra</b><small>Nossa assinatura</small></div><span class="price">R$ 15</span><button class="add" data-add="Café da Serra" aria-label="Adicionar Café da Serra ao pedido">+</button></div><div class="mi"><div><b>Cold brew</b></div><span class="price">R$ 13</span><button class="add" data-add="Cold brew" aria-label="Adicionar Cold brew ao pedido">+</button></div></div>
+<div class="cat" id="cat2" role="tabpanel" aria-labelledby="tab2" data-img="cak.jpg" hidden><h3 class="ct"><svg><use href="#cake"/></svg>Bolos e doces</h3><div class="mi"><div><b>Bolo de cenoura com chocolate</b></div><span class="price">R$ 9</span><button class="add" data-add="Bolo de cenoura com chocolate" aria-label="Adicionar Bolo de cenoura com chocolate ao pedido">+</button></div><div class="mi"><div><b>Bolo de fubá cremoso</b></div><span class="price">R$ 7</span><button class="add" data-add="Bolo de fubá cremoso" aria-label="Adicionar Bolo de fubá cremoso ao pedido">+</button></div><div class="mi"><div><b>Torta do dia</b><small>Pergunte o sabor no balcão</small></div><span class="price">R$ 12</span><button class="add" data-add="Torta do dia" aria-label="Adicionar Torta do dia ao pedido">+</button></div><div class="mi"><div><b>Brigadeiro de colher</b></div><span class="price">R$ 4</span><button class="add" data-add="Brigadeiro de colher" aria-label="Adicionar Brigadeiro de colher ao pedido">+</button></div><div class="mi"><div><b>Pão de mel</b></div><span class="price">R$ 6</span><button class="add" data-add="Pão de mel" aria-label="Adicionar Pão de mel ao pedido">+</button></div><div class="mi"><div><b>Cookie de chocolate</b></div><span class="price">R$ 7</span><button class="add" data-add="Cookie de chocolate" aria-label="Adicionar Cookie de chocolate ao pedido">+</button></div></div>
+<div class="cat" id="cat3" role="tabpanel" aria-labelledby="tab3" data-img="sal.jpg" hidden><h3 class="ct"><svg><use href="#bread"/></svg>Salgados e lanches</h3><div class="mi"><div><b>Pão de queijo</b></div><span class="price">R$ 5</span><button class="add" data-add="Pão de queijo" aria-label="Adicionar Pão de queijo ao pedido">+</button></div><div class="mi"><div><b>Croissant na chapa</b></div><span class="price">R$ 9</span><button class="add" data-add="Croissant na chapa" aria-label="Adicionar Croissant na chapa ao pedido">+</button></div><div class="mi"><div><b>Pão na chapa</b></div><span class="price">R$ 7</span><button class="add" data-add="Pão na chapa" aria-label="Adicionar Pão na chapa ao pedido">+</button></div><div class="mi"><div><b>Misto quente</b></div><span class="price">R$ 12</span><button class="add" data-add="Misto quente" aria-label="Adicionar Misto quente ao pedido">+</button></div><div class="mi"><div><b>Tapioca</b></div><span class="price">R$ 10</span><button class="add" data-add="Tapioca" aria-label="Adicionar Tapioca ao pedido">+</button></div></div>
+</div></div>
 <div class="pic rvl" id="pic"><img id="picImg" src="assets/hero-poster.jpg" alt=""></div>
 <div class="side rvl"><h3>Gostou? Peça pelo WhatsApp</h3><p>Toque no <b>+</b> para montar seu pedido e envie tudo de uma vez.</p>
 <button class="btn b-dark" id="sideBag"><svg><use href="#bag"/></svg>Ver meu pedido</button>
-<a class="btn b-gold" data-wa href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir agora pelo WhatsApp</a></div>
+<a class="btn b-gold" data-wa href="https://wa.me/5511913476791?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Gr%C3%A3os%20da%20Serra%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir agora pelo WhatsApp</a></div>
 </div>
 </div></section>
 
@@ -263,33 +285,33 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a{text-
 <figure class="rv rvl"><span class="stars">★★★★★</span><p>Ótimo lugar para ler um livro. Café coado no ponto, preço justo e um bolo de fubá cremoso que se destaca.</p><small>Avaliação no Google</small></figure>
 <figure class="rv rvl"><span class="stars">★★★★★</span><p>Fomos muito bem recebidos: atendimento simpático, ambiente tranquilo e música boa. O pão de queijo é ótimo.</p><small>Avaliação no Google</small></figure>
 </div>
-<p style="margin-top:34px;text-align:center"><a class="btn b-line" data-reviews href="#" target="_blank" rel="noopener">Veja nossas avaliações no Google</a></p>
+<p style="margin-top:34px;text-align:center"><a class="btn b-line" data-reviews href="https://www.google.com/maps/search/?api=1&amp;query=Cafeteria+Gr%C3%A3os+da+Serra+R.+Serra+de+S%C3%A3o+Domingos+1007+S%C3%A3o+Paulo" target="_blank" rel="noopener">Veja nossas avaliações no Google</a></p>
 </div></section>
 
 <section class="visit" id="visite"><div class="wrap">
 <span class="tag">Visite-nos</span><h2 class="rvl">Seu próximo café pode ser aqui.</h2>
 <div class="vg">
 <div class="info">
-<div class="ic"><svg><use href="#pin"/></svg><b>Endereço</b><span data-addr></span></div>
+<div class="ic"><svg><use href="#pin"/></svg><b>Endereço</b><span data-addr>R. Serra de São Domingos, 1007 - Vila Carmosina, São Paulo - SP, 08290-370</span></div>
 <div class="ic"><svg><use href="#clock"/></svg><b>Horário</b><span>Segunda a sábado, 7h às 20h<br>Domingo: fechado</span></div>
-<div class="ic"><svg><use href="#wa"/></svg><b>WhatsApp</b><span data-phone></span></div>
+<div class="ic"><svg><use href="#wa"/></svg><b>WhatsApp</b><span data-phone>(11) 91347-6791</span></div>
 <div class="ic"><svg><use href="#ig"/></svg><b>Instagram</b><span>@graosdaserra.cafe</span></div>
 </div>
 <div class="vph"><img src="assets/sto.jpg" alt="Fachada da Grãos da Serra na Vila Carmosina" loading="lazy"></div>
-<div class="cta"><a class="btn b-gold" data-map href="#" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>Como chegar</a><a class="btn b-ghost" data-wa href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir pelo WhatsApp</a><a class="btn b-ghost" data-ig href="#" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>Ver Instagram</a></div>
+<div class="cta"><a class="btn b-gold" data-map href="https://www.google.com/maps/search/?api=1&amp;query=Cafeteria+Gr%C3%A3os+da+Serra+R.+Serra+de+S%C3%A3o+Domingos+1007+S%C3%A3o+Paulo" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>Como chegar</a><a class="btn b-ghost" data-wa href="https://wa.me/5511913476791?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Gr%C3%A3os%20da%20Serra%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir pelo WhatsApp</a><a class="btn b-ghost" data-ig href="https://www.instagram.com/graosdaserra.cafe" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>Ver Instagram</a></div>
 </div></div></section>
 
 <section class="final"><div class="wrap">
 <h2>Tem café esperando por você.</h2>
 <p>Escolha seu pedido, chame pelo WhatsApp ou venha conhecer a Grãos da Serra.</p>
-<div class="cta"><a class="btn b-gold" data-wa href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir pelo WhatsApp</a><a class="btn b-ghost" href="#cardapio">Ver cardápio</a></div>
+<div class="cta"><a class="btn b-gold" data-wa href="https://wa.me/5511913476791?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Gr%C3%A3os%20da%20Serra%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir pelo WhatsApp</a><a class="btn b-ghost" href="#cardapio">Ver cardápio</a></div>
 </div></section>
 </main>
 
 <footer><div class="wrap"><div class="fg">
-<div><h4>Contato</h4><ul><li data-addr></li><li>Seg a sáb, 7h às 20h</li><li data-phone></li><li><a data-ig href="#" target="_blank" rel="noopener">@graosdaserra.cafe</a></li></ul></div>
+<div><h4>Contato</h4><ul><li data-addr>R. Serra de São Domingos, 1007 - Vila Carmosina, São Paulo - SP, 08290-370</li><li>Seg a sáb, 7h às 20h</li><li data-phone>(11) 91347-6791</li><li><a data-ig href="https://www.instagram.com/graosdaserra.cafe" target="_blank" rel="noopener">@graosdaserra.cafe</a></li></ul></div>
 <div><h4>Links rápidos</h4><ul><li><a href="#inicio">Início</a></li><li><a href="#cardapio">Cardápio</a></li><li><a href="#ambiente">Ambiente</a></li><li><a href="#visite">Visite-nos</a></li></ul></div>
-<div><h4>Peça agora</h4><a class="btn b-gold" data-wa href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a></div>
+<div><h4>Peça agora</h4><a class="btn b-gold" data-wa href="https://wa.me/5511913476791?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Gr%C3%A3os%20da%20Serra%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a></div>
 <div class="fb"><img src="assets/logo.png" alt="Logo Grãos da Serra" loading="lazy"><div>Grãos da Serra<small>Cafeteria artesanal</small></div></div>
 </div><div class="copy">© <span id="yr">2026</span> Grãos da Serra. Todos os direitos reservados.</div></div></footer>
 
@@ -299,7 +321,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a{text-
 <div class="lines" id="lines"></div>
 <div class="sf"><div class="tot"><span>Total</span><span id="tot">R$ 0</span></div>
 <textarea id="obs" placeholder="Observações (ex.: sem açúcar, para retirar às 15h)"></textarea>
-<a class="btn b-gold" id="send" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Enviar pedido pelo WhatsApp</a>
+<a class="btn b-gold" id="send" href="https://wa.me/5511913476791?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Gr%C3%A3os%20da%20Serra%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Enviar pedido pelo WhatsApp</a>
 <p class="note">O pedido é enviado como mensagem para o WhatsApp da cafeteria.</p></div></aside></div>
 <div class="toast" id="toast"></div>
 
@@ -310,44 +332,26 @@ const B={whatsapp:"5511913476791",waMessage:"Olá! Vim pelo site da Grãos da Se
 address:"R. Serra de São Domingos, 1007 - Vila Carmosina, São Paulo - SP, 08290-370",instagram:"https://www.instagram.com/graosdaserra.cafe",
 mapsUrl:"https://www.google.com/maps/search/?api=1&query=Cafeteria+Gr%C3%A3os+da+Serra+R.+Serra+de+S%C3%A3o+Domingos+1007+S%C3%A3o+Paulo",
 reviewsUrl:"https://www.google.com/maps/search/?api=1&query=Cafeteria+Gr%C3%A3os+da+Serra+R.+Serra+de+S%C3%A3o+Domingos+1007+S%C3%A3o+Paulo",
-hours:[null,[7,20],[7,20],[7,20],[7,20],[7,20],[7,20]],
-ticker:[["cup","Café coado na hora"],["glass","Cappuccino com chantilly"],["cake","Bolos caseiros"],["cake","Tortas da casa"],["bread","Pão de queijo quentinho"],["glass","Latte artesanal"],["bread","Croissant na chapa"]],
-highlights:[["cha.jpg","Cappuccino com chantilly","Cremoso, delicado e finalizado com carinho.","Cappuccino com chantilly e cacau servido em taça de vidro",null],
-["lat.jpg","Latte artesanal","Café, leite e arte na xícara.","Latte artesanal com arte na espuma em xícara verde",null],
-["cak.jpg","Bolos da vitrine","Receitas caseiras, feitas para acompanhar o café.","Bolos com cobertura de chantilly em suportes de vidro",2],
-["sal.jpg","Salgados da casa","Massa dourada e recheio generoso, assados fresquinhos no dia.","Salgado assado recheado, cortado ao meio, servido em prato verde",3]],
-menu:[{t:"Cafés clássicos",i:"cup",img:"hero-poster.jpg",items:[["Espresso",6,"Extração na hora, crema dourada"],["Espresso duplo",8],["Coado da casa",7,"Passado na hora"],["Pingado",6],["Café com leite",8]]},
-{t:"Bebidas especiais",i:"glass",img:"cha.jpg",items:[["Cappuccino clássico",12,"Espuma cremosa e canela"],["Cappuccino com chantilly",14,"Coroado com cacau em pó"],["Latte artesanal",13,"Leite vaporizado e arte na xícara"],["Mocha",14,"Café, chocolate e creme"],["Café da Serra",15,"Nossa assinatura"],["Cold brew",13]]},
-{t:"Bolos e doces",i:"cake",img:"cak.jpg",items:[["Bolo de cenoura com chocolate",9],["Bolo de fubá cremoso",7],["Torta do dia",12,"Pergunte o sabor no balcão"],["Brigadeiro de colher",4],["Pão de mel",6],["Cookie de chocolate",7]]},
-{t:"Salgados e lanches",i:"bread",img:"sal.jpg",items:[["Pão de queijo",5],["Croissant na chapa",9],["Pão na chapa",7],["Misto quente",12],["Tapioca",10]]}]};
+hours:[null,[7,20],[7,20],[7,20],[7,20],[7,20],[7,20]]}; // dom..sáb — cardápio, vitrine e faixa estão escritos no HTML
 
 const $=s=>document.querySelectorAll(s),id=s=>document.getElementById(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const brl=n=>"R$ "+n.toLocaleString("pt-BR");
 const waUrl=t=>"https://wa.me/"+B.whatsapp+"?text="+encodeURIComponent(t);
-const price={};B.menu.forEach(c=>c.items.forEach(m=>price[m[0]]=m[1]));
+const price={};$("#items .mi").forEach(r=>price[r.querySelector("b").textContent]=+r.querySelector(".price").textContent.replace(/\D/g,""));
 
 $("[data-wa]").forEach(a=>a.href=waUrl(B.waMessage));$("[data-ig]").forEach(a=>a.href=B.instagram);
 $("[data-map]").forEach(a=>a.href=B.mapsUrl);$("[data-reviews]").forEach(a=>a.href=B.reviewsUrl);
-$("[data-addr]").forEach(e=>e.textContent=B.address);$("[data-phone]").forEach(e=>e.textContent=B.phone);
 id("yr").textContent=new Date().getFullYear();
-const tk=B.ticker.map(x=>`<span><svg><use href="#${x[0]}"/></svg>${esc(x[1])}</span>`).join("");id("tkt").innerHTML=tk+tk;
 
-@media (max-width:700px){.curve{border-radius:50% 50% 0 0/48px 48px 0 0;margin-top:-48px;padding-top:70px}.visit{border-radius:0 0 50% 50%/0 0 48px 48px;padding-bottom:100px}.final{margin-top:-48px;padding-top:140px}.hero{padding-bottom:110px}.toast{bottom:84px}}
-/* vitrine */
-id("cards").innerHTML=B.highlights.map(h=>{const p=price[h[1]];return `<article class="card rvl"><div class="ph"><img src="assets/${h[0]}" alt="${esc(h[3])}" loading="lazy"></div><div class="bd"><h3>${esc(h[1])}</h3><p>${esc(h[2])}</p>
-<div class="buy${p?"":" c"}">${p?`<span class="price">${brl(p)}</span><button class="btn b-dark" data-add="${esc(h[1])}">Adicionar</button>`:`<button class="btn b-dark" data-tab="${h[4]}">Ver opções</button>`}</div></div></article>`}).join("");
-
-/* cardápio com abas */
+/* cardápio com abas (4 = ver tudo) */
 let cur=0;
-const tabs=id("tabs"),items=id("items"),img=id("picImg");
-tabs.innerHTML=B.menu.map((c,i)=>`<button role="tab" id="tab${i}" aria-selected="${i==0}" data-i="${i}"><svg><use href="#${c.i}"/></svg>${esc(c.t)}</button>`).join("");
+const tabs=id("tabs"),cats=[...$("#items .cat")],img=id("picImg");
 function showTab(i){cur=i;tabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",j==i));
-const c=B.menu[i];items.innerHTML=c.items.map(m=>`<div class="mi"><div><b>${esc(m[0])}</b>${m[2]?`<small>${esc(m[2])}</small>`:""}</div><span class="price">${brl(m[1])}</span><button class="add" data-add="${esc(m[0])}" aria-label="Adicionar ${esc(m[0])} ao pedido">+</button></div>`).join("");
-img.style.opacity=0;setTimeout(()=>{img.src="assets/"+c.img;img.style.opacity=1},200)}
+id("items").classList.toggle("all",i==4);cats.forEach((c,j)=>c.hidden=!(i==4||j==i));
+const src="assets/"+(cats[i]||cats[0]).dataset.img;if(!img.src.endsWith(src)){img.style.opacity=0;setTimeout(()=>{img.src=src;img.style.opacity=1},200)}}
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)showTab(+b.dataset.i)});
-tabs.addEventListener("keydown",e=>{if(e.key=="ArrowRight"||e.key=="ArrowLeft"){const n=(cur+(e.key=="ArrowRight"?1:3))%4;showTab(n);id("tab"+n).focus()}});
-showTab(0);
+tabs.addEventListener("keydown",e=>{if(e.key=="ArrowRight"||e.key=="ArrowLeft"){const n=(cur+(e.key=="ArrowRight"?1:4))%5;showTab(n);id("tab"+n).focus()}});
 
 /* sacola de pedido → WhatsApp */
 let bag={};try{bag=JSON.parse(localStorage.getItem("gds-bag"))||{}}catch(e){}
@@ -373,7 +377,7 @@ id("obs").addEventListener("input",render);render();
 /* aberto agora (horário de Brasília) */
 try{const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",hour12:false}).formatToParts(new Date());
 const d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.find(x=>x.type=="weekday").value),h=+p.find(x=>x.type=="hour").value%24,H=B.hours[d],el=id("open");
-if(H&&h>=H[0]&&h<H[1])el.textContent="Aberto agora · até "+H[1]+"h";else{id("dot").classList.add("off");el.textContent=H&&h<H[0]?"Hoje abrimos às "+H[0]+"h":"Abrimos "+(d==6||d==0?"segunda":"amanhã")+" às 7h"}}catch(e){}
+if(H&&h>=H[0]&&h<H[1])el.textContent="Hoje aberto até "+H[1]+"h";else{id("dot").classList.add("off");el.textContent=H&&h<H[0]?"Hoje abrimos às "+H[0]+"h":"Abrimos "+(d==6?"segunda":"amanhã")+" às 7h"}}catch(e){}
 
 /* menu mobile + header */
 const bgb=id("bg"),nv=id("mnav");
