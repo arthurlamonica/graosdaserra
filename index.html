@@ -86,12 +86,15 @@ html:not(.gs) .slide{transition:opacity .9s ease,visibility .9s}
 @keyframes sheen{0%,30%{background-position:130% 0}70%,100%{background-position:-30% 0}}
 #steam{pointer-events:none;mix-blend-mode:screen}
 .beans{pointer-events:none}
-.bn{position:absolute;display:block;aspect-ratio:3/4}
-.bn .bs{position:absolute;left:-10%;right:-26%;bottom:-8%;height:46%;border-radius:50%;background:radial-gradient(closest-side,rgba(12,5,1,.8),rgba(12,5,1,0))}
-.bn .bf{position:absolute;inset:0;display:block}
-.bn .bf>span{position:absolute;inset:0;scale:1 .74;transform-origin:50% 100%}
-.bn svg{width:100%;height:100%;rotate:var(--r);overflow:visible}
-.shade2{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(17,9,4,.94) 0%,rgba(17,9,4,.8) 20%,rgba(17,9,4,.3) 38%,transparent 50%),linear-gradient(to top,rgba(10,5,2,.9),transparent 30%),linear-gradient(to bottom,rgba(10,5,2,.6),transparent 18%)}
+.bn{position:absolute;display:block}
+.bn img{display:block;width:100%;height:auto;rotate:var(--r)}
+.bsh{position:absolute;inset:0;transform-origin:50% 85%}
+.bs{position:absolute;left:2%;right:2%;bottom:-6%;height:34%;border-radius:50%;background:radial-gradient(closest-side,rgba(8,3,0,.85),rgba(8,3,0,.4) 55%,rgba(8,3,0,0))}
+.bcw{position:absolute;inset:0;transform-origin:50% 92%;transform:translate(-14%,6%) skewX(46deg) scaleY(.46)}
+.bcw img{filter:brightness(0) blur(2.5px);opacity:.62}
+.bf{position:relative;display:block}
+.bf img{filter:brightness(.74) saturate(1.25) sepia(.18) contrast(1.08)}
+.shade2{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(17,9,4,.94) 0%,rgba(17,9,4,.8) 20%,rgba(17,9,4,.3) 38%,transparent 50%),linear-gradient(to top,rgba(10,5,2,.5),transparent 16%),linear-gradient(to bottom,rgba(10,5,2,.6),transparent 18%)}
 .s2 .in{max-width:min(500px,34cqw)}
 .s2 .h-a{font-size:clamp(2rem,min(3.9vw,6.2vh),3.6rem)}
 .s2 .h-b{font-size:clamp(4.6rem,min(12.5vw,17vh),11rem);line-height:.82}
@@ -102,7 +105,7 @@ html:not(.gs) .slide{transition:opacity .9s ease,visibility .9s}
 .chips li{padding:7px 13px;border-radius:999px;border:1px solid rgba(217,190,134,.38);background:rgba(255,255,255,.05);backdrop-filter:blur(6px);font:500 .76rem var(--mono);color:rgba(255,255,255,.9);white-space:nowrap}
 /* controles */
 .flyers{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
-.fly{position:absolute;left:0;top:0;width:clamp(56px,8vw,130px);aspect-ratio:3/4;opacity:0}.fly svg{width:100%;height:100%}
+.fly{position:absolute;left:0;top:0;width:clamp(60px,9vw,150px);opacity:0}.fly img{display:block;width:100%;height:auto;filter:brightness(.8) saturate(1.1)}
 @media (max-height:640px) and (orientation:landscape){.chips{display:none}}
 @media (max-width:1024px) and (orientation:portrait){
 .shade2{background:linear-gradient(to bottom,rgba(10,5,2,.55),transparent 12%,transparent calc(var(--fade,50%) - 150px),rgba(19,10,5,.93) var(--fade,50%),#130a05 calc(var(--fade,50%) + 70px))}
@@ -290,7 +293,6 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 <symbol id="cake" viewBox="0 0 24 24"><path d="M4 12h16v7H4zM4 15c2 2 4 0 6 0s4 2 6 0 3 1 4 0M12 4v4M12 8c-1.5 0-2-1-2-2s1-2 2-3c1 1 2 2 2 3s-.5 2-2 2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="bread" viewBox="0 0 24 24"><path d="M5 10c0-3 3-5 7-5s7 2 7 5c0 1-.7 1.7-1.5 2V19H6.5v-7C5.7 11.7 5 11 5 10zM10 5v4M14 5v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-<symbol id="bean" viewBox="0 0 60 80"><defs><radialGradient id="bg1" cx="36%" cy="28%" r="78%"><stop offset="0" stop-color="#a0683d"/><stop offset=".42" stop-color="#5e3016"/><stop offset="1" stop-color="#1d0b03"/></radialGradient></defs><ellipse cx="30" cy="40" rx="27" ry="37" fill="url(#bg1)"/><path d="M31 5C21 22 39 40 29 58c-4 8-1 14 1 17" fill="none" stroke="#150601" stroke-width="4.6" stroke-linecap="round"/><path d="M34 8C25 24 43 41 33 58" fill="none" stroke="#d29563" stroke-opacity=".35" stroke-width="1.4"/><ellipse cx="18" cy="25" rx="6" ry="12" fill="#fff" opacity=".14" transform="rotate(18 18 25)"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -339,7 +341,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 </div></div>
 </div>
 </div>
-<div class="flyers" aria-hidden="true"><span class="fly"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span><span class="fly"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span><span class="fly"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span><span class="fly"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span><span class="fly"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span></div>
+<div class="flyers" aria-hidden="true"><span class="fly"><img src="assets/graos/f1.png" alt=""></span><span class="fly"><img src="assets/graos/n6.png" alt=""></span><span class="fly"><img src="assets/graos/f2.png" alt=""></span><span class="fly"><img src="assets/graos/n1.png" alt=""></span><span class="fly"><img src="assets/graos/f3.png" alt=""></span></div>
 </section>
 
 <div class="ticker" aria-hidden="true"><div class="track" id="tkt"><span><svg><use href="#cup"/></svg>Café coado na hora</span><span><svg><use href="#glass"/></svg>Cappuccino com chantilly</span><span><svg><use href="#cake"/></svg>Bolos caseiros</span><span><svg><use href="#cake"/></svg>Tortas da casa</span><span><svg><use href="#bread"/></svg>Pão de queijo quentinho</span><span><svg><use href="#glass"/></svg>Latte artesanal</span><span><svg><use href="#bread"/></svg>Croissant na chapa</span><span><svg><use href="#cup"/></svg>Café coado na hora</span><span><svg><use href="#glass"/></svg>Cappuccino com chantilly</span><span><svg><use href="#cake"/></svg>Bolos caseiros</span><span><svg><use href="#cake"/></svg>Tortas da casa</span><span><svg><use href="#bread"/></svg>Pão de queijo quentinho</span><span><svg><use href="#glass"/></svg>Latte artesanal</span><span><svg><use href="#bread"/></svg>Croissant na chapa</span></div></div>
@@ -561,8 +563,11 @@ let cur=0,paused=false,inView=true,el=0,lt=performance.now();
 function setState(n){slides.forEach((sl,i)=>{sl.classList.toggle("on",i==n);sl.setAttribute("aria-hidden",i!=n);sl.inert=i!=n});
 if(n==0){try{hv.play()}catch(e){}}}
 /* grãos no balcão (coordenadas da foto 1672×941: x, base y, tamanho, giro) */
-const BEANS=[[560,700,50,-40],[600,652,42,75],[642,690,48,20],[700,678,44,20],[762,700,48,100],[880,712,52,-50],[1000,708,50,40],[1052,688,46,-15],[1150,700,50,160],[1252,712,54,-60],[1352,696,48,35],[1482,640,44,-30],[1522,666,48,100],[1492,692,50,30],[1562,650,44,10],[1602,690,50,-120],[1642,660,42,140],[1702,700,50,-70],[1760,672,46,55]];
-id("beans").innerHTML=BEANS.map(b=>`<i class="bn" style="left:${(b[0]/21.72).toFixed(2)}%;top:${((b[1]-b[2])/7.24).toFixed(2)}%;width:${(b[2]*.75/21.72).toFixed(2)}%;--r:${b[3]}deg"><span class="bs"></span><span class="bf"><span><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span></span></i>`).join("");
+const SPR={n1:[136,172],n2:[100,94],n3:[51,65],n4:[136,108],n5:[169,114],n6:[131,145],n7:[119,137],n8:[111,95]};
+/* grãos no balcão (coordenadas da foto 2172×724: x, base y, comprimento, giro, foto do grão) */
+const BEANS=[[560,700,50,-40,"n5"],[600,652,40,75,"n2"],[642,690,46,20,"n6"],[700,678,40,20,"n8"],[762,700,46,100,"n7"],[880,712,50,-50,"n4"],[1000,708,48,40,"n1"],[1052,688,42,-15,"n6"],[1150,700,48,160,"n5"],[1252,712,52,-60,"n7"],[1352,696,46,35,"n2"],[1482,640,40,-30,"n4"],[1522,666,46,100,"n1"],[1492,692,48,30,"n8"],[1562,650,40,10,"n6"],[1602,690,48,-120,"n3"],[1642,660,40,140,"n7"],[1702,700,48,-70,"n5"],[1760,672,44,55,"n2"]];
+id("beans").innerHTML=BEANS.map(b=>{const [sw,sh]=SPR[b[4]],m=Math.max(sw,sh),w=b[2]*sw/m,h=b[2]*sh/m,src=`assets/graos/${b[4]}.png`;
+ return `<i class="bn" style="left:${(b[0]/21.72).toFixed(2)}%;top:${((b[1]-h)/7.24).toFixed(2)}%;width:${(w/21.72).toFixed(2)}%;--r:${b[3]}deg"><span class="bsh"><span class="bs"></span><span class="bcw"><img src="${src}" alt=""></span></span><span class="bf"><img src="${src}" alt=""></span></i>`}).join("");
 /* vapor e poeira de luz (canvas) */
 const scene=id("scene"),cv=id("steam"),cx=cv.getContext("2d");
 const sp=document.createElement("canvas");sp.width=sp.height=64;{const g=sp.getContext("2d"),rg=g.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,"rgba(255,255,255,1)");rg.addColorStop(.38,"rgba(255,255,255,.42)");rg.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=rg;g.fillRect(0,0,64,64)}
@@ -606,8 +611,8 @@ function enter(n){if(!FX)return;const sl=slides[n],tl=G.timeline();kb&&kb.kill()
  if(n==0){tl.fromTo(hv,{scale:1.18},{scale:1,duration:1.6,ease:"power3.out"},0);kb=G.to(hv,{scale:1.06,duration:DUR+3,ease:"none",delay:1.6})}
  else{tl.fromTo(scene,{scale:1.18,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:1.5,ease:"power3.out",onComplete:()=>G.set(scene,{clearProps:"filter"})},0);
   $(".bn").forEach(b=>{const d=.45+Math.random()*.7;
-   tl.fromTo(b.querySelector(".bf"),{yPercent:-(500+Math.random()*700),rotation:Math.random()*540-270,opacity:0,filter:"blur(3px)"},{yPercent:0,rotation:0,opacity:1,filter:"blur(0px)",duration:1.05,ease:"bounce.out"},d)
-     .fromTo(b.querySelector(".bs"),{opacity:0,scale:.3},{opacity:1,scale:1,duration:.45,ease:"power2.out"},d+.5)});
+   tl.fromTo(b.querySelector(".bf"),{yPercent:-(700+Math.random()*900),rotation:Math.random()*540-270,opacity:0},{yPercent:0,rotation:0,opacity:1,duration:1.1,ease:"bounce.out"},d)
+     .fromTo(b.querySelector(".bsh"),{opacity:0,scale:1.9},{opacity:1,scale:1,duration:1.1,ease:"bounce.out"},d)});
   $(".fly").forEach((f,i)=>{const W=innerWidth,H=heroEl.offsetHeight;
    tl.fromTo(f,{x:W*(1.05+Math.random()*.3),y:H*(.05+Math.random()*.75),rotation:Math.random()*180,opacity:1,filter:`blur(${2+i*1.5}px)`,scale:.7+i*.25},{x:-W*.35,y:`+=${(Math.random()-.5)*H*.4}`,rotation:`+=${200+Math.random()*300}`,duration:1.05+Math.random()*.5,ease:"power2.inOut"},.05+i*.07).set(f,{opacity:0})});
   kb=G.to(scene,{scale:1.05,duration:DUR+3,ease:"none",delay:1.5})}}
