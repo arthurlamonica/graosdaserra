@@ -75,7 +75,8 @@ html:not(.gs) .slide{transition:opacity .9s ease,visibility .9s}
 .s1 .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,#000 0%,rgba(10,42,32,.92) 26%,rgba(15,59,44,.55) 60%,rgba(15,59,44,.25))}
 .hero .in{max-width:900px}
 /* cena do café especial */
-.scene{position:absolute;z-index:0;aspect-ratio:2172/724;height:max(100cqh,33.33cqw);top:50%;margin-top:calc(max(100cqh,33.33cqw)/-2);left:max(0px,calc(50cqw - .45*max(300cqh,100cqw)));container-type:inline-size;transform-origin:50% 62%;-webkit-mask-image:linear-gradient(to right,transparent,#000 9%),linear-gradient(to bottom,transparent,#000 13%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%),linear-gradient(to bottom,transparent,#000 13%);mask-composite:intersect}
+.scene{position:absolute;z-index:0;aspect-ratio:2172/724;height:max(100cqh,33.33cqw);top:50%;margin-top:calc(max(100cqh,33.33cqw)/-2);left:max(0px,calc(50cqw - .45*max(300cqh,100cqw)));container-type:inline-size;transform-origin:50% 62%;will-change:transform}
+.edge{background:linear-gradient(to right,#120a06,rgba(18,10,6,0) 9%),linear-gradient(to bottom,#120a06,rgba(18,10,6,0) 13%)}
 .scene>*{position:absolute;inset:0;width:100%;height:100%}
 .glow{inset:auto;left:69.5%;top:-21%;width:20%;height:auto;aspect-ratio:1;background:radial-gradient(circle,rgba(255,176,90,.5),rgba(255,140,60,.12) 40%,transparent 64%);mix-blend-mode:screen;animation:flick 6s ease-in-out infinite}
 .glow.g2{left:-1%;top:-22%;animation-delay:-2.3s}
@@ -100,12 +101,9 @@ html:not(.gs) .slide{transition:opacity .9s ease,visibility .9s}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:20px 0 0;padding:0}
 .chips li{padding:7px 13px;border-radius:999px;border:1px solid rgba(217,190,134,.38);background:rgba(255,255,255,.05);backdrop-filter:blur(6px);font:500 .76rem var(--mono);color:rgba(255,255,255,.9);white-space:nowrap}
 /* controles */
-.arr{position:absolute;top:50%;z-index:6;width:54px;height:54px;margin-top:-27px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:scale .35s var(--ease),background .35s}
-.arr:hover{scale:1.08;background:rgba(255,255,255,.2)}.arr svg{width:22px;height:22px}.arr{top:auto;margin-top:0;bottom:clamp(64px,10vh,104px)}.prev{right:calc(max(20px,(100vw - 1240px)/2) + 64px)}.prev svg{rotate:180deg}.next{right:max(20px,calc((100vw - 1240px)/2))}
 .flyers{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
 .fly{position:absolute;left:0;top:0;width:clamp(56px,8vw,130px);aspect-ratio:3/4;opacity:0}.fly svg{width:100%;height:100%}
 @media (max-height:640px) and (orientation:landscape){.chips{display:none}}
-@media (max-width:760px){.arr{display:none}}
 @media (max-width:1024px) and (orientation:portrait){
 .shade2{background:linear-gradient(to bottom,rgba(10,5,2,.55),transparent 12%,transparent calc(var(--fade,50%) - 150px),rgba(19,10,5,.93) var(--fade,50%),#130a05 calc(var(--fade,50%) + 70px))}
 .slide>.wrap{padding-bottom:56px}.s1 .h-b{font-size:clamp(3.4rem,15.5vw,5rem)}.s2 .in{max-width:none}.chips{display:none}
@@ -328,6 +326,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 <div class="glow" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
 <div class="bagcut" aria-hidden="true"><i class="sheen"></i></div>
 <canvas id="steam" aria-hidden="true"></canvas>
+<i class="edge" aria-hidden="true"></i>
 <div class="beans" id="beans" aria-hidden="true"></div>
 </div>
 <div class="shade2"></div>
@@ -341,8 +340,6 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 </div>
 </div>
 <div class="flyers" aria-hidden="true"><span class="fly"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span><span class="fly"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span><span class="fly"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span><span class="fly"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span><span class="fly"><svg viewBox="0 0 60 80"><use href="#bean"/></svg></span></div>
-<button class="arr prev" id="prev" aria-label="Slide anterior"><svg><use href="#arrow"/></svg></button>
-<button class="arr next" id="next" aria-label="Próximo slide"><svg><use href="#arrow"/></svg></button>
 </section>
 
 <div class="ticker" aria-hidden="true"><div class="track" id="tkt"><span><svg><use href="#cup"/></svg>Café coado na hora</span><span><svg><use href="#glass"/></svg>Cappuccino com chantilly</span><span><svg><use href="#cake"/></svg>Bolos caseiros</span><span><svg><use href="#cake"/></svg>Tortas da casa</span><span><svg><use href="#bread"/></svg>Pão de queijo quentinho</span><span><svg><use href="#glass"/></svg>Latte artesanal</span><span><svg><use href="#bread"/></svg>Croissant na chapa</span><span><svg><use href="#cup"/></svg>Café coado na hora</span><span><svg><use href="#glass"/></svg>Cappuccino com chantilly</span><span><svg><use href="#cake"/></svg>Bolos caseiros</span><span><svg><use href="#cake"/></svg>Tortas da casa</span><span><svg><use href="#bread"/></svg>Pão de queijo quentinho</span><span><svg><use href="#glass"/></svg>Latte artesanal</span><span><svg><use href="#bread"/></svg>Croissant na chapa</span></div></div>
@@ -579,7 +576,7 @@ function layoutScene(){const vw=heroEl.clientWidth,vh=heroEl.clientHeight,st=sce
  const H=724*s,W=2172*s;let left=vw-rm-1460*s;if(left+W<vw)left=vw-W;
  st.cssText=`height:${H}px;width:${W}px;left:${left}px;top:${H>=vh?(vh-H)/2:vh-H}px;margin-top:0`;
  inn.style.maxWidth=Math.max(330,Math.min(520,left+736*s-wl-28))+"px"}
-function sizeCv(){const d=Math.min(devicePixelRatio||1,1.5);cv.width=Math.max(1,Math.round(scene.offsetWidth*d));cv.height=Math.max(1,Math.round(scene.offsetHeight*d));K=cv.width/2172}
+function sizeCv(){const d=.5;cv.width=Math.max(1,Math.round(scene.offsetWidth*d));cv.height=Math.max(1,Math.round(scene.offsetHeight*d));K=cv.width/2172}
 const spawn=()=>parts.push({x:936+(Math.random()-.5)*96,y:446+Math.random()*8,a:0,l:3.6+Math.random()*2.4,s:14+Math.random()*14,sd:Math.random()*6.3,vx:(Math.random()-.5)*10,vy:-(46+Math.random()*26)});
 function stepSteam(dt,t){acc+=dt*26;while(acc>1){spawn();acc--}
  const wind=Math.sin(t/2600)*6;
@@ -607,7 +604,7 @@ let kb=null;
 function enter(n){if(!FX)return;const sl=slides[n],tl=G.timeline();kb&&kb.kill();
  tl.fromTo(sl.querySelectorAll(".in>*"),{y:46,opacity:0},{y:0,opacity:1,duration:1,ease:"power3.out",stagger:.08,clearProps:"transform,opacity"},.3);
  if(n==0){tl.fromTo(hv,{scale:1.18},{scale:1,duration:1.6,ease:"power3.out"},0);kb=G.to(hv,{scale:1.06,duration:DUR+3,ease:"none",delay:1.6})}
- else{tl.fromTo(scene,{scale:1.18,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:1.5,ease:"power3.out"},0);
+ else{tl.fromTo(scene,{scale:1.18,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:1.5,ease:"power3.out",onComplete:()=>G.set(scene,{clearProps:"filter"})},0);
   $(".bn").forEach(b=>{const d=.45+Math.random()*.7;
    tl.fromTo(b.querySelector(".bf"),{yPercent:-(500+Math.random()*700),rotation:Math.random()*540-270,opacity:0,filter:"blur(3px)"},{yPercent:0,rotation:0,opacity:1,filter:"blur(0px)",duration:1.05,ease:"bounce.out"},d)
      .fromTo(b.querySelector(".bs"),{opacity:0,scale:.3},{opacity:1,scale:1,duration:.45,ease:"power2.out"},d+.5)});
@@ -626,7 +623,12 @@ function tick(now){const dt=Math.min(.1,(now-lt)/1000);lt=now;
  if(!paused&&inView&&!document.hidden){el+=dt;if(el>=DUR)go(cur+1,1)}
  requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
-id("next").addEventListener("click",()=>go(cur+1,1));id("prev").addEventListener("click",()=>go(cur-1,-1));
+/* passar o mouse para o lado troca de aba */
+if(matchMedia("(pointer:fine)").matches){let trail=[],cool=0;
+ heroEl.addEventListener("mousemove",e=>{const t=performance.now();trail.push([t,e.clientX,e.clientY]);while(trail.length&&t-trail[0][0]>600)trail.shift();
+  if(t<cool||trail.length<3)return;const dx=e.clientX-trail[0][1],dy=e.clientY-trail[0][2];
+  if(Math.abs(dx)>Math.max(240,heroEl.clientWidth*.2)&&Math.abs(dy)<Math.abs(dx)*.6){cool=t+1500;trail=[];const d=dx>0?1:-1;go(cur+d,d)}});
+ heroEl.addEventListener("mouseleave",()=>{trail=[]})}
 heroEl.addEventListener("keydown",e=>{if(e.key=="ArrowRight")go(cur+1,1);if(e.key=="ArrowLeft")go(cur-1,-1)});
 let x0=null;heroEl.addEventListener("pointerdown",e=>{if(e.pointerType!="mouse")x0=e.clientX});
 heroEl.addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1),dx<0?1:-1)});
@@ -649,7 +651,6 @@ G.context(()=>{
  G.utils.toArray(".rv-up").forEach(el=>G.from(el,{y:40,opacity:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}}));
  /* hero */
  G.to("#slides",{yPercent:14,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
- G.to(".arr",{opacity:0,ease:"none",scrollTrigger:{trigger:".hero",start:"60% 50%",end:"bottom 40%",scrub:true}});
 G.to(".hero .slide>.wrap",{y:-80,opacity:.15,ease:"none",scrollTrigger:{trigger:".hero",start:"center center",end:"bottom top",scrub:true}});
  ST.create({trigger:".hero",start:"bottom 90px",onEnter:()=>nav.classList.add("solid"),onLeaveBack:()=>nav.classList.remove("solid")});
  G.to("#prog",{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.3}});
