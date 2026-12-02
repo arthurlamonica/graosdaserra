@@ -468,7 +468,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 <div class="sb-base"><img src="assets/historia/pagina-2.jpg" alt="Nossa história, página 2: boas-vindas, Instagram e WhatsApp da Grãos da Serra" draggable="false"><i class="cast"></i></div>
 <div class="sb-sheet" id="sbSheet">
 <div class="sb-face sb-cover" id="sbCover"><img src="assets/logo.png" alt="" draggable="false"><b>Nossa história</b><small>Cafeteria Grãos da Serra</small><i class="sb-sheen"></i></div>
-<div class="sb-face sb-back" id="sbBack"><img src="assets/historia/pagina-1.jpg" alt="Nossa história, página 1: por que o nome e como nasceu a cafeteria" draggable="false"></div>
+<div class="sb-face sb-back" id="sbBack"><img src="assets/historia/pagina-1.jpg?v=2" alt="Nossa história, página 1: por que o nome e como nasceu a cafeteria" draggable="false"></div>
 </div>
 <i class="sb-ribbon" aria-hidden="true"></i>
 </div></div>
@@ -827,7 +827,7 @@ function steamCheck(){const on=cur==1&&inView&&!document.hidden;
  if(on&&!steamOn){steamOn=true;sizeCv();if(!parts.length)for(let i=0;i<160;i++)stepSteam(1/30,i*33);st=performance.now();requestAnimationFrame(steamLoop)}else if(!on)steamOn=false}
 addEventListener("resize",()=>{layoutScene();sizeCv()});layoutScene();
 /* ===== ABA 3: LIVRINHO DA HISTÓRIA ===== */
-const SB=id("sbook"),sbS=id("sbSheet"),sbC=id("sbCover"),sbBk=id("sbBack"),sbCast=SB.querySelector(".cast"),SBP=["assets/historia/pagina-1.jpg","assets/historia/pagina-2.jpg"];
+const SB=id("sbook"),sbS=id("sbSheet"),sbC=id("sbCover"),sbBk=id("sbBack"),sbCast=SB.querySelector(".cast"),SBP=["assets/historia/pagina-1.jpg?v=2","assets/historia/pagina-2.jpg"];
 const sb={o:0,open:false,hover:false,drag:false};let sbTw=null;
 function sbRender(){const e=lvEase(Math.max(0,Math.min(1,sb.o)));
  sbS.style.transform=`rotateY(${(-180*e).toFixed(2)}deg) translateZ(1px)`;sbC.style.visibility=e<.5?"visible":"hidden";sbBk.style.visibility=e<.5?"hidden":"visible";
