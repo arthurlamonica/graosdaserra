@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grãos da Serra | Cafeteria Artesanal</title>
 <meta name="description" content="Cafeteria artesanal na Vila Carmosina, São Paulo: café coado na hora, bolos caseiros e um ambiente acolhedor. Peça pelo WhatsApp ou venha visitar.">
 <meta name="theme-color" content="#0F3B2C">
@@ -24,7 +24,8 @@
 --sans:'Karla','Segoe UI',Helvetica,Arial,sans-serif;--serif:'Fraunces',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
 --ease:cubic-bezier(.25,.46,.45,.94);--spring:cubic-bezier(.34,1.56,.64,1);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:100px;overflow-x:clip}
+html{scroll-padding-top:100px;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body,a,button,input,textarea,select,label,[role=button]{touch-action:manipulation}
 body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}a{color:inherit}p{margin:0}h1,h2,h3{margin:0;line-height:1.04;text-wrap:balance}
 .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
@@ -377,7 +378,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 /* sacola */
 .drawer{position:fixed;inset:0;z-index:90;display:none}.drawer.open{display:block}
 .drawer .bg{position:absolute;inset:0;background:rgba(6,20,15,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.sheet{position:absolute;top:12px;right:12px;bottom:12px;width:min(420px,100% - 24px);background:var(--paper);color:var(--ink);border-radius:2rem;display:flex;flex-direction:column;overflow:hidden;animation:slide .45s var(--ease)}
+.cartsheet{position:absolute;top:12px;right:12px;bottom:12px;width:min(420px,100% - 24px);background:var(--paper);color:var(--ink);border-radius:2rem;display:flex;flex-direction:column;overflow:hidden;animation:slide .45s var(--ease)}
 @keyframes slide{from{transform:translateX(110%)}}
 .sh{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line)}.sh h3{font:800 1.4rem var(--sans)}
 .lines{flex:1;overflow:auto;padding:6px 24px}
@@ -420,6 +421,15 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 }
 #hv{pointer-events:none}
 #hv::-webkit-media-controls,#hv::-webkit-media-controls-panel,#hv::-webkit-media-controls-overlay-play-button,#hv::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0!important}
+@media (max-width:640px){
+ .drawer{width:100%;height:100%}
+ .cartsheet{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;max-height:88vh;max-height:88dvh;border-radius:1.8rem 1.8rem 0 0;animation:sheetUp .42s var(--ease) both;padding-bottom:env(safe-area-inset-bottom)}
+ .cartsheet::before{content:"";position:absolute;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:rgba(0,0,0,.15)}
+ .sh{padding:22px 20px 16px}.lines{padding:4px 20px;min-height:80px;flex:0 1 auto}.sf{padding:16px 20px 18px;gap:10px}
+ .ln2{gap:10px}.ln2 b,.ln2 strong{font-size:1rem}
+}
+.drawer.open~.toast{bottom:auto;top:calc(env(safe-area-inset-top) + 16px)}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
 </style>
 </head>
 <body>
@@ -679,7 +689,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 
 <button class="btn b-dark fab" id="fab"><svg><use href="#bag"/></svg><span id="fabT">Meu pedido</span></button>
 <div class="drawer" id="drw" aria-hidden="true"><div class="bg" data-close></div>
-<aside class="sheet" role="dialog" aria-label="Meu pedido"><div class="sh"><h3>Meu pedido</h3><button class="icon" data-close aria-label="Fechar">✕</button></div>
+<aside class="cartsheet" role="dialog" aria-label="Meu pedido"><div class="sh"><h3>Meu pedido</h3><button class="icon" data-close aria-label="Fechar">✕</button></div>
 <div class="lines" id="lines"></div>
 <div class="sf"><div class="tot"><span>Total</span><span id="tot">R$ 0</span></div>
 <textarea id="obs" placeholder="Observações (ex.: sem açúcar, para retirar às 15h)"></textarea>
