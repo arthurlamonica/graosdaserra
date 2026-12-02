@@ -210,6 +210,33 @@ h2 em{font:italic 400 1.12em var(--serif);letter-spacing:-.02em;color:var(--gree
 .m-a{font-size:clamp(1.15rem,2vw,1.45rem);max-width:46ch;color:rgba(246,240,230,.72)}
 .m-b{font:italic 300 clamp(3rem,9vw,8rem)/.95 var(--serif);letter-spacing:-.03em;margin-top:26px}.m-b .k{color:var(--gold2)}
 .m-c{margin-top:30px;max-width:52ch;font-size:1.1rem;color:rgba(246,240,230,.8)}
+/* mezanino — em breve */
+.mezz{position:relative;overflow:hidden;isolation:isolate;color:var(--cream);background:#120b06;padding:clamp(100px,13vw,170px) 0;min-height:88vh;display:flex;align-items:center}
+.mezz .bgimg{position:absolute;inset:-60px;z-index:-2}.mezz .bgimg img{width:100%;height:100%;object-fit:cover;filter:blur(9px) saturate(1.15) brightness(.85);transform:scale(1.06)}
+.mezz::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,22,16,.92) 0%,rgba(10,22,16,.74) 36%,rgba(12,20,14,.2) 62%,rgba(12,16,10,.12)),linear-gradient(to bottom,rgba(10,22,16,.65),transparent 22%,transparent 78%,rgba(10,22,16,.7))}
+.mz-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,80px);align-items:center}
+.mezz .tag{color:var(--gold)}
+.mezz h2{color:#fff}.mezz h2 em{color:var(--gold2);display:block}
+.mz-lead{margin-top:22px;max-width:52ch;font-size:1.1rem;color:rgba(246,240,230,.86)}
+.mz-feat{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:600px}
+.mz-feat li{padding:16px 16px 18px;border-radius:1.4rem;background:rgba(255,255,255,.06);border:1px solid rgba(217,190,134,.22);backdrop-filter:blur(8px)}
+.mz-feat svg{width:24px;height:24px;color:var(--gold2);margin-bottom:10px}.mz-feat b{display:block;font-size:1rem}.mz-feat span{font-size:.86rem;color:rgba(246,240,230,.7);line-height:1.4;display:block;margin-top:3px}
+.mz-note{margin-top:22px;max-width:56ch;font-size:.94rem;color:rgba(246,240,230,.68);padding-left:14px;border-left:2px solid rgba(217,190,134,.5)}
+.mezz .cta{margin-top:30px}
+.mz-soon{display:grid;justify-items:center;gap:22px;text-align:center}
+.loader{position:relative;width:clamp(130px,15vw,190px);aspect-ratio:1;display:grid;place-items:center}
+.loader::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(217,190,134,.2)}
+.loader .ring{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:var(--gold2);border-right-color:rgba(217,190,134,.35);animation:spin 1.6s cubic-bezier(.55,.15,.45,.85) infinite}
+.loader .ring2{inset:15%;border-width:2px;border-top-color:transparent;border-right-color:transparent;border-bottom-color:var(--gold);border-left-color:rgba(199,167,106,.3);animation-duration:2.4s;animation-direction:reverse}
+.loader .orb{position:absolute;inset:0;animation:spin 3s linear infinite}
+.loader .orb::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#f3dca6;box-shadow:0 0 14px 4px rgba(217,190,134,.75)}
+.loader svg{width:34%;height:34%;color:var(--gold2)}
+.loader .stm{animation:stm 2.2s ease-in-out infinite;opacity:0}.loader .stm+.stm{animation-delay:.6s}
+@keyframes stm{0%{opacity:0;translate:0 3px}40%{opacity:1}100%{opacity:0;translate:0 -4px}}
+.soon{font:italic 300 clamp(3rem,6vw,5.2rem)/1 var(--serif);color:var(--gold2);letter-spacing:-.02em;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.55}}
+.mz-soon .mono{color:rgba(246,240,230,.7)}
+@media (max-width:860px){.mz-grid{grid-template-columns:1fr}.mz-soon{order:-1}.mz-feat{grid-template-columns:1fr}.mezz{min-height:0}}
 /* galeria horizontal */
 .gal{padding:0;background:var(--night);color:var(--cream);overflow:hidden}
 .gpin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:70px 0}
@@ -481,6 +508,30 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 <p class="m-b" data-split>Um cantinho para <span class="k">desacelerar.</span></p>
 <p class="m-c rv-up">Um espaço para uma pausa no dia, uma conversa tranquila ou simplesmente um bom café.</p>
 </div></section>
+
+<section class="mezz" id="mezanino" aria-label="Em breve: mezanino da Grãos da Serra">
+<div class="bgimg" aria-hidden="true"><img src="assets/mezanino.jpg" alt="" loading="lazy"></div>
+<div class="wrap mz-grid">
+<div>
+<span class="tag mono">Em breve · 2º andar</span>
+<h2 data-split>Um novo andar <em>está chegando.</em></h2>
+<p class="mz-lead rv-up">Estamos preparando o nosso <b>mezanino</b>: um ambiente calmo, sofisticado e confortável, pensado para quem quer ler um livro, trabalhar em paz ou simplesmente ficar sozinho, tranquilo, com um bom café por perto.</p>
+<ul class="mz-feat rv-up">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C5.5 4.5 9 4.5 12 6.5c3-2 6.5-2 9-1V19c-2.5-1-6-1-9 1-3-2-6.5-2-9-1z"/><path d="M12 6.5V20"/></svg><b>Leitura</b><span>Um cantinho para mergulhar num livro.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20M10 19l.5-3h3l.5 3"/></svg><b>Home office</b><span>Trabalhe em paz, sem pressa.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 8.5 8.5A9 9 0 1 1 12 3z"/></svg><b>Tranquilidade</b><span>Silêncio, conforto e calma.</span></li>
+</ul>
+<p class="mz-note rv-up">O térreo continua sendo o espaço dos encontros: confraternizar, reunir os amigos e celebrar.</p>
+<div class="cta rv-up"><a class="btn b-gold mag" href="https://wa.me/5511913476791?text=Ol%C3%A1!%20Quero%20ser%20avisado(a)%20da%20inaugura%C3%A7%C3%A3o%20do%20mezanino%20da%20Gr%C3%A3os%20da%20Serra." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Quero ser avisado da inauguração</a><a class="btn b-ghost mag" href="https://www.instagram.com/graosdaserra.cafe" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>Acompanhar no Instagram</a></div>
+</div>
+<div class="mz-soon" aria-hidden="true">
+<div class="loader"><i class="ring"></i><i class="ring ring2"></i><i class="orb"></i>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-4zm13 1h1.5a2.5 2.5 0 0 1 0 5H17"/><path class="stm" d="M8.5 3.5c0 1.5 1.5 1.5 1.5 3.5"/><path class="stm" d="M12.5 3.5c0 1.5 1.5 1.5 1.5 3.5"/></svg></div>
+<b class="soon">Em breve</b>
+<span class="mono">Inauguração do mezanino</span>
+</div>
+</div>
+</section>
 
 <section class="gal" aria-label="Fotos do ambiente"><div class="gpin" id="gpin">
 <div class="wrap ghead"><h2>Conheça <em>a casa</em></h2>
@@ -873,6 +924,9 @@ G.to(".hero .slide>.wrap",{y:-80,opacity:.15,ease:"none",scrollTrigger:{trigger:
  G.from(".art",{y:70,opacity:0,clearProps:"transform,opacity",duration:1,ease:"power3.out",stagger:.15,scrollTrigger:{trigger:".arts",start:"top 85%"}});
  /* manifesto parallax */
  G.to(".mani .bgimg",{yPercent:18,ease:"none",scrollTrigger:{trigger:".mani",scrub:true}});
+ G.fromTo(".mezz .bgimg",{yPercent:-6},{yPercent:6,ease:"none",scrollTrigger:{trigger:".mezz",scrub:true}});
+ G.from(".mz-soon",{scale:.85,opacity:0,duration:1.2,ease:"power3.out",scrollTrigger:{trigger:".mezz",start:"top 70%"}});
+ G.from(".mz-feat li",{y:30,opacity:0,duration:.8,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".mz-feat",start:"top 85%"}});
  /* galeria horizontal fixada */
  const mm=G.matchMedia();
  mm.add("(min-width:900px)",()=>{const tr=id("gtrack");const dist=()=>tr.scrollWidth-innerWidth;
