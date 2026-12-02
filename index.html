@@ -418,6 +418,8 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
  .s3 .h-a{font-size:1.9rem}.s3 .h-b{font-size:1.8rem}.s3 .lead{-webkit-line-clamp:2}
  .sb-stage{--ph:min(30vh,70vw)}
 }
+#hv{pointer-events:none}
+#hv::-webkit-media-controls,#hv::-webkit-media-controls-panel,#hv::-webkit-media-controls-overlay-play-button,#hv::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0!important}
 </style>
 </head>
 <body>
@@ -452,7 +454,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 <section class="hero" id="inicio" style="padding:0" aria-roledescription="carrossel" aria-label="Destaques da Grãos da Serra">
 <div class="slides" id="slides">
 <div class="slide s1 on" role="group" aria-roledescription="slide" aria-label="1 de 3: Cafeteria">
-<video id="hv" autoplay muted loop playsinline preload="auto" poster="assets/hero-espresso.jpg" aria-hidden="true"><source src="assets/hero-espresso-m.mp4" type="video/mp4" media="(max-width:760px)"><source src="assets/hero-espresso.mp4" type="video/mp4"></video>
+<video id="hv" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noplaybackrate" preload="auto" poster="assets/hero-espresso.jpg" aria-hidden="true"><source src="assets/hero-espresso-m.mp4" type="video/mp4" media="(max-width:760px)"><source src="assets/hero-espresso.mp4" type="video/mp4"></video>
 <div class="shade"></div>
 <div class="wrap"><div class="in">
 <span class="pill mono">Cafeteria artesanal</span>
@@ -807,9 +809,12 @@ const nav=id("nav");
 /* ===== HERO: 2 abas automáticas ===== */
 const FX=!!(G&&ST&&!RM);if(FX)document.documentElement.classList.add("gs");
 const heroEl=id("inicio"),slides=[...$(".slide")],hv=id("hv"),DUR=7;
+hv.muted=true;hv.defaultMuted=true;hv.controls=false;
+function hvPlay(){if(cur!==0)return;const pr=hv.play();pr&&pr.catch(()=>{})}
+["touchstart","pointerdown","scroll"].forEach(ev=>addEventListener(ev,function f(){if(hv.paused&&!RM)hvPlay();removeEventListener(ev,f)},{passive:true,once:true}));
 let cur=0,paused=false,inView=true,el=0,lt=performance.now();
 function setState(n){slides.forEach((sl,i)=>{sl.classList.toggle("on",i==n);sl.setAttribute("aria-hidden",i!=n);sl.inert=i!=n});
-if(n==0){try{hv.play()}catch(e){}}}
+if(n==0){const pr=hv.play();pr&&pr.catch(()=>{})}}
 /* grãos no balcão (coordenadas da foto 1672×941: x, base y, tamanho, giro) */
 const SPR={n1:[136,172],n2:[100,94],n3:[51,65],n4:[136,108],n5:[169,114],n6:[131,145],n7:[119,137],n8:[111,95]};
 /* grãos no balcão (coordenadas da foto 2172×724: x, base y, comprimento, giro, foto do grão) */
