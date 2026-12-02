@@ -101,6 +101,46 @@ html:not(.gs) .slide{transition:opacity .9s ease,visibility .9s}
 .s2 .pill{margin-bottom:-6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:20px 0 0;padding:0}
 .chips li{padding:7px 13px;border-radius:999px;border:1px solid rgba(217,190,134,.38);background:rgba(255,255,255,.05);backdrop-filter:blur(6px);font:500 .76rem var(--mono);color:rgba(255,255,255,.9);white-space:nowrap}
+/* aba 3 — nossa história */
+.s3{align-items:stretch}
+.s3bg{position:absolute;inset:0;z-index:0;overflow:hidden}.s3bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.shade3{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 38% 46% at 72% 52%,rgba(217,170,100,.22),transparent 70%),linear-gradient(90deg,rgba(8,24,18,.95) 0%,rgba(10,32,24,.86) 38%,rgba(10,32,24,.72) 60%,rgba(8,24,18,.8)),linear-gradient(to bottom,rgba(6,16,12,.6),transparent 20%)}
+.s3wrap{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(20px,3vw,48px);padding:96px 0 clamp(40px,7vh,80px);height:100%}
+.s3 .in{max-width:600px}.s3 .h-a{white-space:nowrap}
+.s3 .h-a{font-size:clamp(2.6rem,min(6vw,9vh),5.6rem)}
+.s3 .h-b{font-size:clamp(2.6rem,min(5.4vw,8vh),5.2rem);line-height:.95;margin-top:10px}
+.s3 .lead{font-size:1.04rem;max-width:44ch}
+.s3 .lead b{color:var(--gold2);font-weight:700}
+.sb-stage{--ph:min(60vh,44vw,600px);--pw:calc(var(--ph)*.6);display:grid;justify-items:center;gap:20px;perspective:2200px;perspective-origin:50% 30%;touch-action:pan-y}
+.sb-in{transform-style:preserve-3d}
+.sbook{position:relative;width:calc(var(--pw)*2);height:var(--ph);transform-style:preserve-3d;transform:rotateX(9deg);cursor:pointer;outline-offset:8px}
+html:not(.gs) .sbook{transition:translate 1s var(--ease)}
+.sbook::after{content:"";position:absolute;left:30%;right:4%;bottom:-6%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(8px);transform:translateZ(-20px)}
+.sb-base{position:absolute;left:50%;top:0;width:var(--pw);height:100%;background:#e9e2da;border-radius:2px 6px 6px 2px;overflow:hidden;box-shadow:1px 1px 0 #f2ede6,2px 2px 0 #d6cdc0,3px 3px 0 #efe8de,4px 4px 0 #cbbfae,6px 7px 16px rgba(0,0,0,.5)}
+.sb-base img,.sb-back img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none}
+.sb-base::after,.sb-back::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.06) 5%,transparent 13%)}
+.sb-back::after{background:linear-gradient(270deg,rgba(0,0,0,.28),rgba(0,0,0,.06) 5%,transparent 13%)}
+.sb-base .cast{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,5,0,.6),rgba(10,5,0,.2) 40%,transparent 75%);opacity:0}
+.sb-sheet{position:absolute;left:50%;top:0;width:var(--pw);height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+html:not(.gs) .sb-sheet{transition:transform 1s var(--ease)}
+.sb-face{position:absolute;inset:0;overflow:hidden}
+.sb-cover{transform:translateZ(.5px);border-radius:3px 8px 8px 3px;container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5cqw;text-align:center;color:var(--gold2);
+ background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.1),transparent 55%),linear-gradient(150deg,#1f5c45,#123f2f 55%,#0b2c21);
+ box-shadow:inset 0 0 0 4.5cqw #123f2f,inset 0 0 0 calc(4.5cqw + 1.5px) #c7a76a,inset 0 0 0 calc(6cqw + 1.5px) #123f2f,inset 0 0 0 calc(6cqw + 2.5px) rgba(199,167,106,.55),inset 7px 0 12px rgba(0,0,0,.45)}
+.sb-cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6%;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.08) 60%,transparent)}
+.sb-cover img{width:42cqw;height:42cqw;border-radius:50%;box-shadow:0 0 0 2px #c7a76a,0 8px 20px rgba(0,0,0,.45)}
+.sb-cover b{font:italic 400 13cqw/1 var(--serif);letter-spacing:-.02em;color:#e6cc93;text-shadow:0 1px 0 rgba(0,0,0,.55),0 0 14px rgba(230,204,147,.35)}
+.sb-cover small{font:500 3.6cqw var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(217,190,134,.85)}
+.sb-cover .sb-sheen{position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,240,200,.18) 50%,transparent 60%) no-repeat;background-size:260% 100%;animation:sheen 6s ease-in-out infinite;pointer-events:none}
+.sb-back{transform:rotateY(180deg) translateZ(.5px);border-radius:6px 2px 2px 6px;background:#e9e2da}
+.sb-ribbon{position:absolute;left:calc(50% + var(--pw)*.72);top:95%;width:12px;height:clamp(40px,7vh,70px);background:linear-gradient(90deg,#8f6e33,#d9be86 45%,#b08d48);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);transform-origin:50% 0;transform:translateZ(-2px);animation:sway 4.5s ease-in-out infinite}
+.sb-hint{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;border:1px solid rgba(217,190,134,.45);background:rgba(10,32,24,.55);backdrop-filter:blur(6px);color:var(--gold2);transition:opacity .4s}
+.sb-hint svg{width:18px;height:18px;animation:tap 1.6s ease-in-out infinite}
+@keyframes tap{0%,100%{translate:0 0}40%{translate:0 -4px}55%{translate:0 0;scale:.9}}
+.sb-ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.sb-ctl[hidden]{display:none}
+.sb-ctl button{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid rgba(246,240,230,.35);background:rgba(255,255,255,.06);color:var(--cream);font:700 .84rem var(--sans);cursor:pointer;transition:background .3s}
+.sb-ctl button:hover{background:rgba(255,255,255,.16)}
+@media (max-width:1024px) and (orientation:portrait){.s3wrap{grid-template-columns:1fr;align-content:center;gap:18px;padding:84px 0 40px}.sb-stage{--ph:min(36vh,76vw);gap:12px}.s3 .h-a{font-size:2.3rem}.s3 .h-b{font-size:2.2rem}.s3 .lead{font-size:.92rem;margin-top:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.s3 .cta{margin-top:16px}.s3 .cta .b-ghost{display:none}.s3 .pill{font-size:.66rem}.sb-stage{--ph:min(34vh,74vw)}}
 /* controles */
 .flyers{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
 .fly{position:absolute;left:0;top:0;width:clamp(60px,9vw,150px);opacity:0}.fly img{display:block;width:100%;height:auto;filter:brightness(.8) saturate(1.1)}
@@ -358,7 +398,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 <main>
 <section class="hero" id="inicio" style="padding:0" aria-roledescription="carrossel" aria-label="Destaques da Grãos da Serra">
 <div class="slides" id="slides">
-<div class="slide s1 on" role="group" aria-roledescription="slide" aria-label="1 de 2: Cafeteria">
+<div class="slide s1 on" role="group" aria-roledescription="slide" aria-label="1 de 3: Cafeteria">
 <video id="hv" autoplay muted loop playsinline preload="auto" poster="assets/hero-espresso.jpg" aria-hidden="true"><source src="assets/hero-espresso.mp4" type="video/mp4"></video>
 <div class="shade"></div>
 <div class="wrap"><div class="in">
@@ -369,7 +409,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 <div class="facts"><span><i class="dot" id="dot"></i><b id="open">Hoje aberto até 20h</b></span><span><svg><use href="#pin"/></svg><span data-addr>R. Serra de São Domingos, 1007 - Vila Carmosina, São Paulo - SP, 08290-370</span></span></div>
 </div></div>
 </div>
-<div class="slide s2" role="group" aria-roledescription="slide" aria-label="2 de 2: Café especial 84+" aria-hidden="true" inert>
+<div class="slide s2" role="group" aria-roledescription="slide" aria-label="2 de 3: Café especial 84+" aria-hidden="true" inert>
 <div class="scene" id="scene">
 <img class="sc-img" src="assets/cafe-especial.jpg" alt="Pacote do Café Especial 84+ da Grãos da Serra ao lado de uma xícara de café no balcão de madeira">
 <div class="glow" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
@@ -386,6 +426,29 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer a{text-
 <ul class="chips"><li>100% arábica</li><li>Sul de Minas · 1200 alt.</li><li>Notas: chocolate e caramelo</li><li>Grãos Araras</li></ul>
 <div class="cta"><a class="btn b-gold mag" href="https://wa.me/5511913476791?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Gr%C3%A3os%20da%20Serra%20e%20gostaria%20de%20encomendar%20o%20Caf%C3%A9%20Especial%2084%2B%20(250%20gramas)." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Encomendar pelo WhatsApp</a><a class="btn b-ghost mag" href="#cardapio">Ver cardápio</a></div>
 </div></div>
+</div>
+<div class="slide s3" role="group" aria-roledescription="slide" aria-label="3 de 3: Nossa história" aria-hidden="true" inert>
+<div class="s3bg" aria-hidden="true"><img src="assets/int.jpg" alt=""></div><div class="shade3"></div>
+<div class="wrap s3wrap">
+<div class="in">
+<span class="pill mono">Nossa história</span>
+<h2><span class="h-a">Conheça-nos</span><span class="h-b">por trás do balcão</span></h2>
+<p class="lead">Bolos vendidos no anonimato, um começo pequeno, quase uma desistência e uma irmã que acreditou. A Grãos da Serra é feita de <b>família, amigos e muito café</b>, e essa história cabe num livrinho.</p>
+<div class="cta"><button class="btn b-gold mag" id="sbOpenBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C5.5 4.5 9 4.5 12 6.5c3-2 6.5-2 9-1V19c-2.5-1-6-1-9 1-3-2-6.5-2-9-1z"/><path d="M12 6.5V20"/></svg><span>Abrir o livrinho</span></button><a class="btn b-ghost mag" href="#visite">Venha nos visitar</a></div>
+</div>
+<div class="sb-stage" id="sbStage">
+<div class="sb-in" id="sbIn"><div class="sbook" id="sbook" role="button" tabindex="0" aria-label="Abrir o livrinho com a nossa história" aria-expanded="false">
+<div class="sb-base"><img src="assets/historia/pagina-2.jpg" alt="Nossa história, página 2: boas-vindas, Instagram e WhatsApp da Grãos da Serra" draggable="false"><i class="cast"></i></div>
+<div class="sb-sheet" id="sbSheet">
+<div class="sb-face sb-cover" id="sbCover"><img src="assets/logo.png" alt="" draggable="false"><b>Nossa história</b><small>Cafeteria Grãos da Serra</small><i class="sb-sheen"></i></div>
+<div class="sb-face sb-back" id="sbBack"><img src="assets/historia/pagina-1.jpg" alt="Nossa história, página 1: por que o nome e como nasceu a cafeteria" draggable="false"></div>
+</div>
+<i class="sb-ribbon" aria-hidden="true"></i>
+</div></div>
+<span class="sb-hint mono" id="sbHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 21H11a6 6 0 0 1-4.6-2.2L3.6 15.3a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg><span id="sbHintT">Clique na capa ou arraste para abrir</span></span>
+<div class="sb-ctl" id="sbCtl" hidden><button id="sbZoom"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg>Ampliar para ler</button><button id="sbClose">Fechar o livrinho</button></div>
+</div>
+</div>
 </div>
 </div>
 <div class="flyers" aria-hidden="true"><span class="fly"><img src="assets/graos/f1.png" alt=""></span><span class="fly"><img src="assets/graos/n6.png" alt=""></span><span class="fly"><img src="assets/graos/f2.png" alt=""></span><span class="fly"><img src="assets/graos/n1.png" alt=""></span><span class="fly"><img src="assets/graos/f3.png" alt=""></span></div>
@@ -650,13 +713,13 @@ id("lvPrev").addEventListener("click",()=>lvGo(Math.round(lv.t)-1));id("lvNext")
 id("lvDots").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)lvGo(+b.dataset.k)});
 const lvMQ=matchMedia("(max-width:760px)");lvBuild(lvMQ.matches?"single":"spread");
 /* ampliar página */
-const LB=id("lbx"),LBI=id("lbxImg");let lbz=0;
-const lbShow=z=>{lbz=(z+7)%7;LBI.src=PG(lbz+1);LBI.alt=`Cardápio, página ${lbz+1}`;id("lbxC").textContent=`Página ${lbz+1} de 7`;LBI.style.animation="none";LBI.offsetWidth;LBI.style.animation=""};
+const LB=id("lbx"),LBI=id("lbxImg");let lbz=0,lbL=[1,2,3,4,5,6,7].map(PG),lbN="Cardápio";
+const lbShow=z=>{const n=lbL.length;lbz=(z+n)%n;LBI.src=lbL[lbz];LBI.alt=`${lbN}, página ${lbz+1}`;id("lbxC").textContent=`Página ${lbz+1} de ${n}`;LBI.style.animation="none";LBI.offsetWidth;LBI.style.animation=""};
 function lvPageAt(x){const r=LV.getBoundingClientRect(),k=Math.max(0,Math.min(lv.steps,Math.round(lv.t)));
  if(lv.mode=="single")return k+1;
  return x<r.left+r.width/2?(k==0?null:2*k):(k<lv.steps?2*k+1:null)}
 id("lvStage").addEventListener("click",e=>{const r=LV.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
- const z=lvPageAt(e.clientX);if(z==null)return;lbShow(z);LB.hidden=false;LB.querySelector(".lx").focus()});
+ const z=lvPageAt(e.clientX);if(z==null)return;lbL=[1,2,3,4,5,6,7].map(PG);lbN="Cardápio";lbShow(z);LB.hidden=false;LB.querySelector(".lx").focus()});
 id("lvStage").style.cursor="zoom-in";
 LB.addEventListener("click",e=>{const b=e.target.closest("[data-lbx]");if(b){if(b.dataset.lbx=="x")LB.hidden=true;else lbShow(lbz+ +b.dataset.lbx)}else if(e.target==LB)LB.hidden=true});
 addEventListener("keydown",e=>{if(LB.hidden)return;if(e.key=="Escape")LB.hidden=true;if(e.key=="ArrowRight")lbShow(lbz+1);if(e.key=="ArrowLeft")lbShow(lbz-1)});
@@ -712,11 +775,44 @@ function steamCheck(){const on=cur==1&&inView&&!document.hidden;
  if(RM){if(cur==1){sizeCv();if(!parts.length)for(let i=0;i<220;i++)stepSteam(1/30,i*33);drawSteam(0)}return}
  if(on&&!steamOn){steamOn=true;sizeCv();if(!parts.length)for(let i=0;i<160;i++)stepSteam(1/30,i*33);st=performance.now();requestAnimationFrame(steamLoop)}else if(!on)steamOn=false}
 addEventListener("resize",()=>{layoutScene();sizeCv()});layoutScene();
+/* ===== ABA 3: LIVRINHO DA HISTÓRIA ===== */
+const SB=id("sbook"),sbS=id("sbSheet"),sbC=id("sbCover"),sbBk=id("sbBack"),sbCast=SB.querySelector(".cast"),SBP=["assets/historia/pagina-1.jpg","assets/historia/pagina-2.jpg"];
+const sb={o:0,open:false,hover:false,drag:false};let sbTw=null;
+function sbRender(){const e=lvEase(Math.max(0,Math.min(1,sb.o)));
+ sbS.style.transform=`rotateY(${(-180*e).toFixed(2)}deg) translateZ(1px)`;sbC.style.visibility=e<.5?"visible":"hidden";sbBk.style.visibility=e<.5?"hidden":"visible";
+ SB.style.translate=`${(-25*(1-e)).toFixed(2)}% 0`;sbCast.style.opacity=(Math.sin(Math.PI*e)*.6).toFixed(3);id("sbHint").style.opacity=e>.3?0:1}
+function sbSet(v,dur){sb.open=v>=1;SB.setAttribute("aria-expanded",sb.open);SB.setAttribute("aria-label",sb.open?"Livrinho aberto: clique numa página para ampliar":"Abrir o livrinho com a nossa história");
+ id("sbCtl").hidden=!sb.open;id("sbOpenBtn").querySelector("span").textContent=sb.open?"Ampliar para ler":"Abrir o livrinho";
+ sbTw&&sbTw.kill();if(FX){sbTw=G.to(sb,{o:v,duration:dur??1.3,ease:"power1.inOut",onUpdate:sbRender})}else{sb.o=v;sbRender()}}
+function sbPeek(v){if(sb.open||sb.drag)return;sbTw&&sbTw.kill();if(FX)sbTw=G.to(sb,{o:v,duration:.6,ease:"power2.out",onUpdate:sbRender});}
+function sbZoom(i){lbL=SBP;lbN="Nossa história";lbShow(i);LB.hidden=false;LB.querySelector(".lx").focus()}
+id("sbOpenBtn").addEventListener("click",()=>sb.open?sbZoom(0):sbSet(1));
+id("sbZoom").addEventListener("click",()=>sbZoom(0));id("sbClose").addEventListener("click",()=>sbSet(0));
+if(!matchMedia("(pointer:fine)").matches)id("sbHintT").textContent="Toque na capa para abrir";
+let sbX=null,sbO=0,sbMoved=false;const SBST=id("sbStage");
+const sbIn=e=>{const r=SB.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};
+SBST.addEventListener("pointerdown",e=>{if(!sbIn(e)||e.target.closest("button"))return;sbX=e.clientX;sbO=sb.o;sbMoved=false;SBST.setPointerCapture(e.pointerId)});
+SBST.addEventListener("pointermove",e=>{if(sbX==null)return;const dx=e.clientX-sbX;if(!sbMoved&&Math.abs(dx)<7)return;
+ if(!sbMoved){sbMoved=true;sb.drag=true;sbTw&&sbTw.kill()}sb.o=Math.max(0,Math.min(1,sbO-dx/(SB.offsetWidth*.55)));sbRender()});
+SBST.addEventListener("pointerup",e=>{if(sbX==null)return;const moved=sbMoved;sbX=null;sb.drag=false;
+ if(moved){sbSet(sb.o>.38?1:0,.7);return}
+ if(!sb.open){sbSet(1);return}
+ const r=SB.getBoundingClientRect();sbZoom(e.clientX<r.left+r.width/2?0:1)});
+SBST.addEventListener("pointercancel",()=>{if(sbX==null)return;sbX=null;sb.drag=false;sbSet(sb.o>.38?1:0,.6)});
+SBST.addEventListener("mousemove",e=>{const h=sbIn(e);if(h!=sb.hover){sb.hover=h;sbPeek(h?.16:0)}});
+SBST.addEventListener("mouseleave",()=>{if(sb.hover){sb.hover=false;sbPeek(0)}});
+SBST.style.cursor="pointer";
+SB.addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();sb.open?sbZoom(0):sbSet(1)}});
+sbRender();
 /* entradas de cada aba */
 let kb=null;
 function enter(n){if(!FX)return;const sl=slides[n],tl=G.timeline();kb&&kb.kill();
  tl.fromTo(sl.querySelectorAll(".in>*"),{y:46,opacity:0},{y:0,opacity:1,duration:1,ease:"power3.out",stagger:.08,clearProps:"transform,opacity"},.3);
  if(n==0){tl.fromTo(hv,{scale:1.18},{scale:1,duration:1.6,ease:"power3.out"},0);kb=G.to(hv,{scale:1.06,duration:DUR+3,ease:"none",delay:1.6})}
+ else if(n==2){tl.fromTo(".s3bg img",{scale:1.15},{scale:1,duration:1.6,ease:"power3.out"},0)
+  .fromTo("#sbIn",{y:90,rotationX:28,opacity:0},{y:0,rotationX:0,opacity:1,duration:1.3,ease:"power3.out"},.35)
+  .call(()=>{if(!sb.open&&!sb.hover){sbTw&&sbTw.kill();sbTw=G.timeline().to(sb,{o:.22,duration:.7,ease:"power2.out",onUpdate:sbRender}).to(sb,{o:0,duration:.8,ease:"power2.inOut",onUpdate:sbRender},"+=.35")}},null,1.9);
+  kb=G.to(".s3bg img",{scale:1.07,duration:DUR+6,ease:"none",delay:1.6})}
  else{tl.fromTo(scene,{scale:1.18,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:1.5,ease:"power3.out",onComplete:()=>G.set(scene,{clearProps:"filter"})},0);
   $(".bn").forEach(b=>{const d=.45+Math.random()*.7;
    tl.fromTo(b.querySelector(".bf"),{yPercent:-(700+Math.random()*900),rotation:Math.random()*540-270,opacity:0},{yPercent:0,rotation:0,opacity:1,duration:1.1,ease:"bounce.out"},d)
@@ -725,7 +821,7 @@ function enter(n){if(!FX)return;const sl=slides[n],tl=G.timeline();kb&&kb.kill()
    tl.fromTo(f,{x:W*(1.05+Math.random()*.3),y:H*(.05+Math.random()*.75),rotation:Math.random()*180,opacity:1,filter:`blur(${2+i*1.5}px)`,scale:.7+i*.25},{x:-W*.35,y:`+=${(Math.random()-.5)*H*.4}`,rotation:`+=${200+Math.random()*300}`,duration:1.05+Math.random()*.5,ease:"power2.inOut"},.05+i*.07).set(f,{opacity:0})});
   kb=G.to(scene,{scale:1.05,duration:DUR+3,ease:"none",delay:1.5})}}
 function go(n,dir){n=(n+slides.length)%slides.length;el=0;if(n==cur)return;dir=dir||(n>cur?1:-1);
- const o=slides[cur],nw=slides[n];cur=n;
+ const o=slides[cur],nw=slides[n];if(cur==2&&sb.o>0){sbSet(0,.01)}cur=n;
  if(FX){G.killTweensOf([o,nw]);G.set(o,{visibility:"visible",opacity:1,zIndex:1});G.set(nw,{visibility:"visible",opacity:1,zIndex:2});
   G.fromTo(nw,{xPercent:100*dir,filter:"blur(14px)"},{xPercent:0,filter:"blur(0px)",duration:1.1,ease:"power3.inOut",clearProps:"transform,filter,zIndex,visibility,opacity"});
   G.to(o,{xPercent:-38*dir,filter:"blur(10px)",opacity:.35,duration:1.1,ease:"power3.inOut",onComplete:()=>{G.set(o,{clearProps:"all"});if(cur!=0)hv.pause()}})}
@@ -733,17 +829,17 @@ function go(n,dir){n=(n+slides.length)%slides.length;el=0;if(n==cur)return;dir=d
  setState(n);enter(n);steamCheck()}
 /* relógio da troca automática */
 function tick(now){const dt=Math.min(.1,(now-lt)/1000);lt=now;
- if(!paused&&inView&&!document.hidden){el+=dt;if(el>=DUR)go(cur+1,1)}
+ if(!paused&&inView&&!document.hidden&&!(cur==2&&(sb.open||sb.hover||sb.drag))&&LB.hidden){el+=dt;if(el>=(cur==2?DUR+3:DUR))go(cur+1,1)}
  requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
 /* passar o mouse para o lado troca de aba */
 if(matchMedia("(pointer:fine)").matches){let trail=[],cool=0;
  heroEl.addEventListener("mousemove",e=>{const t=performance.now();trail.push([t,e.clientX,e.clientY]);while(trail.length&&t-trail[0][0]>600)trail.shift();
-  if(t<cool||trail.length<3)return;const dx=e.clientX-trail[0][1],dy=e.clientY-trail[0][2];
+  if(t<cool||trail.length<3||sb.drag||e.target.closest("#sbStage"))return;const dx=e.clientX-trail[0][1],dy=e.clientY-trail[0][2];
   if(Math.abs(dx)>Math.max(240,heroEl.clientWidth*.2)&&Math.abs(dy)<Math.abs(dx)*.6){cool=t+1500;trail=[];const d=dx>0?1:-1;go(cur+d,d)}});
  heroEl.addEventListener("mouseleave",()=>{trail=[]})}
 heroEl.addEventListener("keydown",e=>{if(e.key=="ArrowRight")go(cur+1,1);if(e.key=="ArrowLeft")go(cur-1,-1)});
-let x0=null;heroEl.addEventListener("pointerdown",e=>{if(e.pointerType!="mouse")x0=e.clientX});
+let x0=null;heroEl.addEventListener("pointerdown",e=>{if(e.pointerType!="mouse"&&!e.target.closest("#sbStage"))x0=e.clientX});
 heroEl.addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1),dx<0?1:-1)});
 new IntersectionObserver(es=>{inView=es[0].isIntersecting;steamCheck()},{threshold:.05}).observe(heroEl);
 document.addEventListener("visibilitychange",steamCheck);
